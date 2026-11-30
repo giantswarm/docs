@@ -344,6 +344,6 @@ az aks nodepool add \
 
 ## Next steps
 
-Install the platform with the [observability-platform installation guide](https://github.com/giantswarm/observability-platform/blob/main/docs/INSTALL.md).
+Your environment is ready. [Install the prerequisites]({{< relref "/overview/observability/standalone/install-prerequisites" >}}) in your cluster.
 
 If you need help with the setup, contact your Giant Swarm account engineer. For sharing any secret with us, read [Sharing secrets with our team]({{< relref "/overview/security/sharing-secrets" >}}) first.
