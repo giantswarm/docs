@@ -15,7 +15,7 @@ user_questions:
   - How do I allow traffic between pods in the same namespace under the clusterwide deny?
   - How do I keep DNS working when I turn on the clusterwide deny?
   - How do I roll back the clusterwide deny?
-last_review_date: 2026-11-12
+last_review_date: 2026-12-02
 owner:
   - https://github.com/orgs/giantswarm/teams/team-cabbage
 ---
@@ -26,7 +26,7 @@ This guide explains how to turn the clusterwide deny on, how to keep your worklo
 
 ## Before you start
 
-- The cluster needs release v36.3.0 or newer, which brings `network-policies` v0.6.0. Check the version in the release notes of your cluster's release. On AKS and EKS the clusterwide deny isn't tested yet, see [Rolling it out](#rolling-it-out).
+- The cluster needs release v36.3.0 or newer, which brings `network-policies` v0.6.0. Check the version in the release notes of your cluster's release. The clusterwide deny isn't available yet for AKS, EKS, and Proxmox VE clusters, see [Rolling it out](#rolling-it-out).
 - Turn the clusterwide deny on only for a running cluster whose default apps are all ready. Never set it in the values you create a cluster with: some default apps can't finish installing under the deny. For the same reason, an app's install or upgrade jobs can fail under the deny if the app doesn't carry its own policies yet.
 - Not every Giant Swarm managed app carries its own network policies yet. Check with your account engineer which apps on your cluster are covered before you turn it on.
 - The clusterwide deny enforces immediately. There's no audit or dry-run mode. Find out which traffic each of your namespaces needs, and set the allow labels and policies for it first.
@@ -79,7 +79,7 @@ Read more about [customizing default apps]({{< relref "/tutorials/fleet-manageme
 
 ## Allow DNS for all namespaces
 
-`denyByDefault.clusterWide.allowDNS.enabled` (default `false`) adds a second clusterwide policy, `allow-dns-all-namespaces`. It allows egress to the cluster DNS (CoreDNS, the node-local DNS cache, and `kube-dns` on AKS, the same targets as the `allow-dns` label) for every namespace the clusterwide deny covers. It only has an effect while the clusterwide deny is on.
+`denyByDefault.clusterWide.allowDNS.enabled` (default `false`) adds a second clusterwide policy, `allow-dns-all-namespaces`. It allows egress to the cluster DNS (CoreDNS and the node-local DNS cache, the same targets as the `allow-dns` label) for every namespace the clusterwide deny covers. It only has an effect while the clusterwide deny is on.
 
 With `allowDNS` off, which is the more restrictive setting, a namespace only gets DNS through the `policy.giantswarm.io/allow-dns` label or its own policies. `kube-system` and `giantswarm` keep their DNS either way.
 
@@ -115,9 +115,9 @@ The allow labels and the traffic they open:
 
 | Allow label | Opens | Details |
 |---|---|---|
-| `policy.giantswarm.io/allow-dns` | Egress to the cluster DNS | CoreDNS, the node-local DNS cache, and `kube-dns` on AKS, ports 53 and 1053, UDP and TCP |
+| `policy.giantswarm.io/allow-dns` | Egress to the cluster DNS | CoreDNS and the node-local DNS cache, ports 53 and 1053, UDP and TCP |
 | `policy.giantswarm.io/allow-kube-apiserver` | Egress to the Kubernetes API server | Any port |
-| `policy.giantswarm.io/allow-webhook-ingress` | Ingress to admission and conversion webhooks | Ports 443, 4443, 8443, 9443, and 10250, from the API server and from the host network of other nodes, which the API server's calls can arrive through. Webhooks on other ports need your own policy. Not on AKS yet: write your own webhook ingress policy there |
+| `policy.giantswarm.io/allow-webhook-ingress` | Ingress to admission and conversion webhooks | Ports 443, 4443, 8443, 9443, and 10250, from the API server and from the host network of other nodes, which the API server's calls can arrive through. Webhooks on other ports need your own policy |
 | `policy.giantswarm.io/allow-ingress-controller` | Ingress from Envoy Gateway | Any pod in the `envoy-gateway-system` namespace, any port. Other ingress controllers need your own policy |
 | `policy.giantswarm.io/allow-metrics-scraping` | Ingress from the Giant Swarm metrics agent | The `alloy-metrics` pods in `kube-system`, any port |
 
@@ -161,13 +161,15 @@ Use the levers in this order:
 
 Allow labels and Same-namespace policies can stay in place after a rollback. They only add allowed traffic.
 
-Deleting a cluster with the clusterwide deny on was tested on CAPA, including a cluster with a Service of type `LoadBalancer`. On the other providers, including AKS and EKS, it isn't tested yet. There, turn the deny off before you delete the cluster, so that apps can still reach the API server while they're uninstalled, and wait until `kubectl get ciliumclusterwidenetworkpolicies default-deny-all-namespaces` returns `NotFound`.
+Deleting a cluster with the clusterwide deny on was tested on CAPA, including a cluster with a Service of type `LoadBalancer`. On the other providers it isn't tested yet. There, turn the deny off before you delete the cluster, so that apps can still reach the API server while they're uninstalled, and wait until `kubectl get ciliumclusterwidenetworkpolicies default-deny-all-namespaces` returns `NotFound`.
 
 ## Rolling it out
 
-Giant Swarm tests the clusterwide deny on every change of the `network-policies` app in ephemeral test clusters on AWS (CAPA), Azure (CAPZ), vSphere, and VMware Cloud Director. On each of these providers, a cluster upgrade with the clusterwide deny on was also tested once, and all apps became ready again. Try an upgrade on a non-production cluster first. AKS and EKS aren't tested yet. For your clusters, the recommended order is:
+Giant Swarm tests the clusterwide deny on every change of the `network-policies` app in ephemeral test clusters on AWS (CAPA), Azure (CAPZ), vSphere, and VMware Cloud Director. On each of these providers, a cluster upgrade with the clusterwide deny on was also tested once, and all apps became ready again. Try an upgrade on a non-production cluster first. AKS, EKS, and Proxmox VE aren't covered yet, so the clusterwide deny isn't available there.
+
+Giant Swarm rolls the clusterwide deny out to one customer at a time, so agree on your rollout with your account engineer before you turn it on. For your clusters, the recommended order is:
 
 1. Turn it on for one non-production cluster at a time. Leave each running for two weeks without incidents caused by the deny before you move on.
 2. Turn it on for production clusters, one at a time.
 
-Before each step, make sure every namespace on that cluster has the allow labels and policies it needs. Contact your account engineer if you want to plan the rollout together.
+Before each step, make sure every namespace on that cluster has the allow labels and policies it needs.
