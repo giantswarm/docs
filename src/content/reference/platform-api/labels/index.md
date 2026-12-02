@@ -10,7 +10,7 @@ menu:
 weight: 500
 owner:
   - https://github.com/orgs/giantswarm/teams/team-honeybadger
-last_review_date: 2026-11-10
+last_review_date: 2026-12-02
 user_questions:
   - What's the meaning of a specific Kubernetes resource label?
 ---
