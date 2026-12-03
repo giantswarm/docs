@@ -292,6 +292,8 @@ az aks nodepool add \
 
 ## Next steps
 
+Download the [Observability Platform installer](./observability-platform-installer-0.2.0.tar.gz). The archive holds the install script, the Helm values, and the setup guides. Unpack it and follow `docs/INSTALL.md`.
+
 Install the platform with the [observability-platform chart](https://github.com/giantswarm/observability-platform).
 
 If you need help with the setup, contact your Giant Swarm account engineer. For sharing any secret with us, read [Sharing secrets with our team]({{< relref "/overview/security/sharing-secrets" >}}) first.
