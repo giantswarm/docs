@@ -71,8 +71,7 @@ data:
         oidc:
           eks:
             issuers:
-              # Name of the identity provider config in EKS
-              dex-k8s-authenticator:
+              dex-k8s-authenticator: # name of the identity provider config in EKS
                 issuerUrl: https://dex.CLUSTER_NAME.BASE_DOMAIN
                 clientId: dex-k8s-authenticator
                 usernameClaim: email
