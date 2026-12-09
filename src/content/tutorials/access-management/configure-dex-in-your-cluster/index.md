@@ -11,7 +11,7 @@ menu:
 user_questions:
   - How can I configure OIDC in my cluster?
   - How can I add a new OIDC connector?
-last_review_date: 2026-10-27
+last_review_date: 2026-12-09
 owner:
   - https://github.com/orgs/giantswarm/teams/team-shield
 ---
@@ -68,13 +68,18 @@ data:
     ...
     global:
       controlPlane:
-        oidcIdentityProviderConfig:
-          issuerUrl: https://dex.CLUSTER_NAME.BASE_DOMAIN
-          clientId: dex-k8s-authenticator
-          usernameClaim: email
-          groupsClaim: groups
-          identityProviderConfigName: dex-k8s-authenticator
+        oidc:
+          eks:
+            issuers:
+              # Name of the identity provider config in EKS
+              dex-k8s-authenticator:
+                issuerUrl: https://dex.CLUSTER_NAME.BASE_DOMAIN
+                clientId: dex-k8s-authenticator
+                usernameClaim: email
+                groupsClaim: groups
 ```
+
+EKS supports up to 10 OIDC identity providers per cluster. To add another one, add another entry under `issuers`.
 
 {{< /tab >}}
 {{< /tabs >}}
@@ -392,7 +397,7 @@ managementCluster:
   name: test
 ```
 
-It's also possible to override the api and issuer addresses,`CA` as well as the cluster name and provider in case it's needed:
+It's also possible to override the API and issuer addresses,`CA` as well as the cluster name and provider in case it's needed:
 
 ```yaml
 managementCluster:
