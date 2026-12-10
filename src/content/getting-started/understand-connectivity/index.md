@@ -6,7 +6,7 @@ weight: 50
 aliases:
   - /getting-started/connectivity/network-policies
   - /vintage/getting-started/connectivity/network-policies
-last_review_date: 2024-11-28
+last_review_date: 2026-12-02
 menu:
   principal:
     parent: getting-started
@@ -227,12 +227,12 @@ metadata:
   name: allow-default-namespace
   namespace: default
 spec:
-  podSelector:
+  podSelector: {}
   ingress:
- - from:
- - namespaceSelector:
-          matchLabels:
-            name: default
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: default
 ```
 
 Note that the namespace to which this policy applies needs to carry a label `name:` similar to the actual name key in its metadata:
@@ -251,7 +251,7 @@ $ kubectl exec -it debug-toolbox -- sh
 / HTTP/1.1 200 OK
 ```
 
-This guide has introduced how network policies work and some peculiarities to be aware of when working in Giant Swarm clusters. However, the ideal configuration is to have a **default deny policy in all namespaces**, and permit only the necessary traffic to and from each application. This approach improves security, and ensures cluster traffic is intentionally and declaratively managed.
+This guide has introduced how network policies work and some peculiarities to be aware of when working in Giant Swarm clusters. However, the ideal configuration is to have a **default deny policy in all namespaces**, and permit only the necessary traffic to and from each application. This approach improves security, and ensures cluster traffic is intentionally and declaratively managed. Instead of a deny policy in every namespace, you can turn on the [clusterwide deny]({{< relref "/tutorials/connectivity/network-policies" >}}) for the whole cluster.
 
 ## Next step
 
