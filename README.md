@@ -103,7 +103,7 @@ The markup and styles also appear in `src/layouts/partials/gs_header.html` and `
 
 To try search locally, run `make dev`. It starts `scripts/search-proxy/searchapi-proxy.js` alongside the Hugo server, which forwards `/searchapi` to the production site, so the modal works from a single local origin.
 
-Search analytics go to TelemetryDeck from `src/layouts/partials/telemetry.html`. They are switched off, because the privacy policy does not document the collection yet. Once it does, set `searchTelemetry: true` in `src/config.yaml` to turn them on.
+Search analytics go to TelemetryDeck from `src/layouts/partials/telemetry.html`, switched on with `searchTelemetry` in `src/config.yaml`. Events from any host other than `docs.giantswarm.io` are sent as test data, so a local or preview run never mixes with production usage.
 
 `scripts/search-eval/` measures how often search returns a correct page. Run it again after a ranking or index change to confirm the hit rate holds.
 
