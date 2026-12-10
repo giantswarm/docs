@@ -13,8 +13,36 @@
     <nav class="gs-header__nav" aria-label="Primary">
 
       
-      <div class="gs-nav__item">
-        <a class="gs-nav__link" href="https://www.giantswarm.io/agent-platform/">Agent Platform</a>
+      <div class="gs-nav__item" data-nav-dropdown="">
+        <button class="gs-nav__link" type="button" aria-expanded="false" aria-haspopup="true">
+          Products
+          <svg class="gs-nav__chev" viewBox="0 0 12 12" aria-hidden="true">
+            <polyline points="2,4 6,8 10,4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          </svg>
+        </button>
+        <div class="gs-nav__panel gs-nav__panel--flyout gs-nav__panel--products" hidden="">
+          <div class="gs-nav__product">
+            <a class="gs-nav__product-link" href="https://www.giantswarm.io/#platform-capabilities">
+              <span class="gs-nav__product-name">Curated Platform Stack</span>
+              <span class="gs-nav__product-desc">Production-proven Kubernetes, ready in a day</span>
+            </a>
+            <p class="gs-nav__product-label">Use cases</p>
+            <ul class="gs-nav__product-list">
+              <li><a href="https://www.giantswarm.io/industrial-iot/">Industrial IoT</a></li>
+            </ul>
+          </div>
+          <div class="gs-nav__product">
+            <a class="gs-nav__product-link" href="https://www.giantswarm.io/agent-platform/">
+              <span class="gs-nav__product-name">Agent Platform</span>
+              <span class="gs-nav__product-desc">Models, agents and tools in your environment</span>
+            </a>
+            <p class="gs-nav__product-label">Use cases</p>
+            <ul class="gs-nav__product-list">
+              <li><a href="https://www.giantswarm.io/agent-platform/use-case/manufacturing/">Manufacturing</a></li>
+              <li><a href="https://www.giantswarm.io/agent-platform/use-case/coding/">Coding</a></li>
+            </ul>
+          </div>
+        </div>
       </div>
 
       
@@ -92,9 +120,13 @@
     <div class="gs-mobile-menu__view" data-view="root">
       <nav class="gs-mobile-menu__cats" aria-label="Primary">
 
-        <a class="gs-mobile-menu__cat" href="https://www.giantswarm.io/agent-platform/">
-          <span>Agent Platform</span>
-        </a>
+        
+        <button class="gs-mobile-menu__cat" type="button" data-menu-drill="products">
+          <span>Products</span>
+          <svg class="gs-mobile-menu__cat-chev" viewBox="0 0 12 12" aria-hidden="true">
+            <polyline points="4,2 8,6 4,10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          </svg>
+        </button>
 
         <a class="gs-mobile-menu__cat" href="https://www.giantswarm.io/gsfriends/">
           <span>Community</span>
@@ -116,6 +148,28 @@
 
       </nav>
     </div>
+
+  
+  <div class="gs-mobile-menu__view" data-view="products" hidden="">
+    <button class="gs-mobile-menu__back" type="button" data-menu-back="">
+      <svg viewBox="0 0 12 12" aria-hidden="true">
+        <polyline points="8,2 4,6 8,10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline>
+      </svg>
+      <span>Menu</span>
+    </button>
+    <h3 class="gs-mobile-menu__sub-title">Products</h3>
+    <p class="gs-mobile-menu__group-title">Curated Platform Stack</p>
+    <ul class="gs-mobile-menu__list">
+      <li><a href="https://www.giantswarm.io/#platform-capabilities">Overview</a></li>
+      <li><a href="https://www.giantswarm.io/industrial-iot/">Industrial IoT</a></li>
+    </ul>
+    <p class="gs-mobile-menu__group-title">Agent Platform</p>
+    <ul class="gs-mobile-menu__list">
+      <li><a href="https://www.giantswarm.io/agent-platform/">Overview</a></li>
+      <li><a href="https://www.giantswarm.io/agent-platform/use-case/manufacturing/">Manufacturing</a></li>
+      <li><a href="https://www.giantswarm.io/agent-platform/use-case/coding/">Coding</a></li>
+    </ul>
+  </div>
 
   
   <div class="gs-mobile-menu__view" data-view="resources" hidden="">
