@@ -13,7 +13,7 @@ crd:
   technical_name: mcpservers.muster.giantswarm.io
   scope: Namespaced
   source_repository: https://github.com/giantswarm/muster
-  source_repository_ref: v5.66.2
+  source_repository_ref: v5.74.1
   versions:
     - v1alpha1
   topics:
@@ -26,7 +26,7 @@ aliases:
   - /use-the-api/management-api/crd/mcpservers.muster.giantswarm.io/
 technical_name: mcpservers.muster.giantswarm.io
 source_repository: https://github.com/giantswarm/muster
-source_repository_ref: v5.66.2
+source_repository_ref: v5.74.1
 ---
 
 # MCPServer
@@ -145,6 +145,71 @@ More info: <a href="https://git.k8s.io/community/contributors/devel/sig-architec
 
 <div class="property-description">
 <p>MCPServerSpec defines the desired state of MCPServer</p>
+
+</div>
+
+</div>
+</div>
+
+<div class="property depth-1">
+<div class="property-header">
+<h3 class="property-path" id="v1alpha1-.spec.approval">.spec.approval</h3>
+</div>
+<div class="property-body">
+<div class="property-meta">
+<span class="property-type">object</span>
+
+</div>
+
+<div class="property-description">
+<p>Approval sets, per tool of this server, whether a call runs (Allow),
+asks a person first (Ask) or is hidden and refused (Block). It is set
+by the server&rsquo;s connector admins: whoever may update MCPServers in its
+namespace.</p>
+
+<p>Unset, every tool is Allow and reported as not reviewed. There is
+deliberately no default: a default would be applied to existing objects
+on read and change what they allow.</p>
+
+</div>
+
+</div>
+</div>
+
+<div class="property depth-2">
+<div class="property-header">
+<h3 class="property-path" id="v1alpha1-.spec.approval.rule">.spec.approval.rule</h3>
+</div>
+<div class="property-body">
+<div class="property-meta">
+<span class="property-type">string</span>
+
+</div>
+
+<div class="property-description">
+<p>Rule is what a tool without its own entry in Tools gets, a tool the
+server adds later included: Allow, Ask or Block (hidden and refused
+like a tool&rsquo;s own Block). Unset, such a tool is Allow.</p>
+
+</div>
+
+</div>
+</div>
+
+<div class="property depth-2">
+<div class="property-header">
+<h3 class="property-path" id="v1alpha1-.spec.approval.tools">.spec.approval.tools</h3>
+</div>
+<div class="property-body">
+<div class="property-meta">
+<span class="property-type">object</span>
+
+</div>
+
+<div class="property-description">
+<p>Tools maps a tool&rsquo;s own name, as the server lists it (without
+spec.toolPrefix, the family name or muster&rsquo;s x_ prefix), to Allow, Ask
+or Block. An entry wins over Rule.</p>
 
 </div>
 
@@ -624,6 +689,49 @@ own; <code>session</code> is accepted everywhere.</p>
 
 <div class="property depth-2">
 <div class="property-header">
+<h3 class="property-path" id="v1alpha1-.spec.auth.principalAudience">.spec.auth.principalAudience</h3>
+</div>
+<div class="property-body">
+<div class="property-meta">
+<span class="property-type">string</span>
+
+</div>
+
+<div class="property-description">
+<p>PrincipalAudience is this server&rsquo;s client ID at muster&rsquo;s Dex. Set, the
+server serves the organization principal of its namespace
+(muster&rsquo;s aggregator.oauth.server.organizationPrincipals) and no one
+else: muster reaches it only for calls made as that principal, on the
+principal&rsquo;s own connection, and refuses every other caller, a person
+included, without connecting.</p>
+
+<p>On every request muster sends <code>Authorization: Bearer &lt;ID token&gt;</code>, the
+principal&rsquo;s token from muster&rsquo;s Dex for this audience (client
+credentials with the scope audience:server:client_id:<principalAudience>),
+renewed before it expires. Its iss is muster&rsquo;s Dex, its aud
+[<principalAudience>, <principal's client ID>], its azp the principal&rsquo;s
+client ID and its sub Dex&rsquo;s encoding of that client; it names no
+organization, so the server maps azp to the organization in its own
+configuration. Dex issues it only when this client lists the
+principal&rsquo;s client in its trustedPeers.</p>
+
+<p>muster sends it only to a URL the platform lists for this audience in
+its own configuration (aggregator.oauth.server.principalAudiences);
+any other server is Failed (reason PrincipalAudienceNotAllowed) and
+muster obtains no token for it.</p>
+
+<p>Allowed in an organization&rsquo;s namespace. Only with type
+&ldquo;streamable-http&rdquo; and auth type &ldquo;none&rdquo;, and with none of the person&rsquo;s
+identity: forwardToken, forwardIdentity, tokenExchange,
+authorizationServer, providerApps, requiredAudiences.</p>
+
+</div>
+
+</div>
+</div>
+
+<div class="property depth-2">
+<div class="property-header">
 <h3 class="property-path" id="v1alpha1-.spec.auth.providerApps">.spec.auth.providerApps</h3>
 </div>
 <div class="property-body">
@@ -950,7 +1058,8 @@ trusts the local cluster&rsquo;s Dex, sent as Dex&rsquo;s connector_id parameter
 Required for a person&rsquo;s exchange. A delegated caller&rsquo;s exchange sends
 none: it goes to the Dex that issued the delegated token, which verifies
 it with its own keys, so a server only delegated callers reach may leave
-it empty.
+it empty. With IDJAG it is optional: unset, each request names the
+connector the person signed in through, read from the Dex subject.
 Example: &ldquo;cluster-a-dex&rdquo;</p>
 
 </div>
@@ -971,7 +1080,7 @@ Example: &ldquo;cluster-a-dex&rdquo;</p>
 <div class="property-description">
 <p>DexTokenEndpoint is the URL used to connect to the remote cluster&rsquo;s Dex token endpoint.
 This may differ from the issuer URL when access goes through a proxy.
-Required when Enabled is true.
+Required when Enabled is true and IDJAG is unset.
 Example: <a href="https://dex.cluster-b.example.com/token">https://dex.cluster-b.example.com/token</a> (direct)
 Example: <a href="https://dex-cluster.proxy.example.com/token">https://dex-cluster.proxy.example.com/token</a> (via proxy)</p>
 
@@ -1022,6 +1131,80 @@ Example: <a href="https://dex.cluster-b.example.com">https://dex.cluster-b.examp
 
 <div class="property depth-3">
 <div class="property-header">
+<h3 class="property-path" id="v1alpha1-.spec.auth.tokenExchange.idJAG">.spec.auth.tokenExchange.idJAG</h3>
+</div>
+<div class="property-body">
+<div class="property-meta">
+<span class="property-type">object</span>
+
+</div>
+
+<div class="property-description">
+<p>IDJAG obtains the backend&rsquo;s own access token with an identity assertion grant.</p>
+
+</div>
+
+</div>
+</div>
+
+<div class="property depth-4">
+<div class="property-header">
+<h3 class="property-path" id="v1alpha1-.spec.auth.tokenExchange.idJAG.clientId">.spec.auth.tokenExchange.idJAG.clientId</h3>
+</div>
+<div class="property-body">
+<div class="property-meta">
+<span class="property-type">string</span>
+
+</div>
+
+<div class="property-description">
+<p>ClientID is muster&rsquo;s private_key_jwt client at the backend. It defaults to
+the URL of muster&rsquo;s ID-JAG Client ID Metadata Document; set it only for a
+backend that registered muster under another client ID.</p>
+
+</div>
+
+</div>
+</div>
+
+<div class="property depth-4">
+<div class="property-header">
+<h3 class="property-path" id="v1alpha1-.spec.auth.tokenExchange.idJAG.issuer">.spec.auth.tokenExchange.idJAG.issuer</h3>
+</div>
+<div class="property-body">
+<div class="property-meta">
+<span class="property-type">string</span>
+<span class="property-required">Required</span>
+</div>
+
+<div class="property-description">
+<p>Issuer is the exact backend issuer, including any trailing slash.</p>
+
+</div>
+
+</div>
+</div>
+
+<div class="property depth-4">
+<div class="property-header">
+<h3 class="property-path" id="v1alpha1-.spec.auth.tokenExchange.idJAG.resource">.spec.auth.tokenExchange.idJAG.resource</h3>
+</div>
+<div class="property-body">
+<div class="property-meta">
+<span class="property-type">string</span>
+<span class="property-required">Required</span>
+</div>
+
+<div class="property-description">
+<p>Resource is the RFC 8707 identifier served by this backend.</p>
+
+</div>
+
+</div>
+</div>
+
+<div class="property depth-3">
+<div class="property-header">
 <h3 class="property-path" id="v1alpha1-.spec.auth.tokenExchange.scopes">.spec.auth.tokenExchange.scopes</h3>
 </div>
 <div class="property-body">
@@ -1031,7 +1214,9 @@ Example: <a href="https://dex.cluster-b.example.com">https://dex.cluster-b.examp
 </div>
 
 <div class="property-description">
-<p>Scopes are the scopes to request for the exchanged token.</p>
+<p>Scopes are permissions at the target authorization server. With IDJAG,
+these are backend permissions; empty leaves the IdP&rsquo;s default policy.
+Legacy ID-token exchanges default to &ldquo;openid profile email groups&rdquo; at runtime.</p>
 
 </div>
 
@@ -1380,28 +1565,10 @@ Secret, in the shape of kagent&rsquo;s RemoteMCPServer headersFrom.</p>
 </div>
 
 <div class="property-description">
-<p>Meta contains entries merged into the <code>params._meta</code> object of every
-outbound JSON-RPC request that carries <code>params</code>. It carries call-scoped
-configuration to a backend that reads it from the MCP metadata field
-instead of from tool arguments.</p>
+<p>Meta is the former name of RequestMeta and is read the same way.
+Setting both is refused.</p>
 
-<p>An entry already present in a request&rsquo;s <code>_meta</code> wins, so a caller can
-still override per call. Requests without <code>params</code> are left untouched.</p>
-
-<p>The injection happens in an HTTP round tripper shared by every remote
-client, so it applies to <code>streamable-http</code> and <code>sse</code> alike, with or
-without auth. For a SigV4 server the round tripper sits in front of the
-signer, because the body has to be rewritten before it is signed.</p>
-
-<p>A stdio server has no HTTP transport, so the CEL rule above rejects the
-field there rather than accepting and dropping it.</p>
-
-<p>The AWS-hosted MCP server is the motivating case: it takes the region it
-operates in from <code>params._meta.AWS_REGION</code>, and its tools declare no
-region argument, so without this a call fails with NoRegionError. That
-operating region is a different value from Auth.SigV4.Region, which is
-the signing region — the two default to the same string but resolve
-independently, endpoint-first for signing and config-first for operating.</p>
+<p>Deprecated: use RequestMeta.</p>
 
 </div>
 
@@ -1445,6 +1612,46 @@ Timeout, up to MaxDuration; muster sends the server a progressToken on
 every tool call, whether its caller asked for progress or not. Any other
 operation stays bounded by Timeout. A value equal to Timeout extends
 nothing. Unset, 3600.</p>
+
+</div>
+
+</div>
+</div>
+
+<div class="property depth-1">
+<div class="property-header">
+<h3 class="property-path" id="v1alpha1-.spec.requestMeta">.spec.requestMeta</h3>
+</div>
+<div class="property-body">
+<div class="property-meta">
+<span class="property-type">object</span>
+
+</div>
+
+<div class="property-description">
+<p>RequestMeta contains entries added to the <code>params._meta</code> object of every
+outbound JSON-RPC request that carries <code>params</code>. It carries server-wide
+configuration to a backend that reads it from the MCP metadata field
+instead of from tool arguments.</p>
+
+<p>Keys follow the MCP <code>_meta</code> key format. Keys reserved by MCP, and the
+ones muster and OpenTelemetry set themselves, are refused. muster does
+not forward a caller&rsquo;s <code>_meta</code>, so an entry here applies to every call
+unless muster has already set the same key on that request. Requests
+without <code>params</code> are left untouched.</p>
+
+<p>Everyone who can read the MCPServer can read these values, so they hold
+no credential.</p>
+
+<p>The entries are added by an HTTP round tripper shared by every remote
+client, so they apply to <code>streamable-http</code> and <code>sse</code> alike, with or
+without auth. For a SigV4 server the round tripper runs before the
+signer, because the signature covers a hash of the body.</p>
+
+<p>The AWS-hosted MCP server reads the region it operates in from
+<code>AWS_REGION</code> and falls back to us-east-1 without it, so a SigV4 server
+must set that key. It is a different value from Auth.SigV4.Region, the
+signing region, which must match the endpoint.</p>
 
 </div>
 
