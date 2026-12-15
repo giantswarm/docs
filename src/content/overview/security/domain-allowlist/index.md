@@ -38,6 +38,7 @@ Because a wildcard never covers the domain it belongs to, every base domain we a
 | `management.azure.com` | Azure API required by the Azure cloud controller manager. |
 | `blob.core.windows.net` | The Azure container registry serves image layer blobs from Azure blob storage. |
 | `*.blob.core.windows.net` | The Azure container registry serves image layer blobs from Azure blob storage. |
+| `*.queue.core.windows.net` | On Azure, Crossplane manages the storage accounts of the observability platform (Loki, Mimir, Grafana) and reads each account's queue service settings when it reconciles it, about every 10 minutes. |
 | `giantswarm.azurecr.io` | Container images and app catalogs are hosted on the Azure container registry. |
 | `gsoci.azurecr.io` | Container images and app catalogs are hosted on the Azure container registry. Connectivity monitoring also probes it to check the cluster's internet egress. |
 | `gsociprivate.azurecr.io` | Container images and app catalogs are hosted on the Azure container registry. |
