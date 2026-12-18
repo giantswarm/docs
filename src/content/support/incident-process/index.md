@@ -12,7 +12,7 @@ user_questions:
   - What process does Giant Swarm follow in case of critical incidents?
 owner:
   - https://github.com/orgs/giantswarm/teams/teddyfriends
-last_review_date: 2024-11-26
+last_review_date: 2026-12-18
 ---
 
 After years of handling critical enterprise workloads in production, Giant Swarm has strengthened the incident process based on valuable learnings. This document focuses on critical incidents, called `Priority 1` (P1) incidents, although some steps may also apply to regular incidents.
@@ -39,7 +39,7 @@ When there is a dedicated coordinator assigned to an incident, this person isnâ€
 
 The `Operations Engineer` works with the coordinator to respond to the incident, responsible for debugging and applying changes to a system.
 
-Out teams are on-call in [`Opsgenie`](https://support.atlassian.com/opsgenie/docs/what-are-teams-in-opsgenie/) in case any incident is triggered at any point of time.
+Our teams are on-call in [PagerDuty](https://www.pagerduty.com/) in case any incident is triggered at any point of time.
 
 ## Incident process
 
