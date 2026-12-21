@@ -9,6 +9,9 @@ menu:
 last_review_date: 2025-09-19
 owner:
   - https://github.com/orgs/giantswarm/teams/sig-product
+user_questions:
+  - How do I manage many clusters at once?
+  - Which cloud providers can I run clusters on?
 ---
 
 Based on our extensive experience, we understand that orchestrating a large-scale microservices platform poses significant challenges. Ideally, workloads should be designed for seamless execution in cloud and containers. However, this becomes exponentially more complex when juggling multiple infrastructure providers, regions, clusters and environments.

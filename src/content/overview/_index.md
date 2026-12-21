@@ -10,4 +10,7 @@ aliases:
 last_review_date: 2025-09-19
 owner:
   - https://github.com/orgs/giantswarm/teams/sig-docs
+user_questions:
+  - What is the Giant Swarm platform?
+  - What does Giant Swarm provide on top of Kubernetes?
 ---

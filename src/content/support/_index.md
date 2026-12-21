@@ -8,4 +8,7 @@ weight: 50
 last_review_date: 2024-11-28
 owner:
   - https://github.com/orgs/giantswarm/teams/sig-docs
+user_questions:
+  - How does Giant Swarm support work?
+  - What do we get from Giant Swarm when something breaks?
 ---

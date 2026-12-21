@@ -12,4 +12,7 @@ menu:
 owner:
   - https://github.com/orgs/giantswarm/teams/team-honeybadger
 last_review_date: 2024-12-13
+user_questions:
+  - How do I reduce container registry cost and pull time?
+  - Can I run a registry cache inside a cluster?
 ---

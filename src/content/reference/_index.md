@@ -8,4 +8,7 @@ weight: 40
 last_review_date: 2024-10-29
 owner:
   - https://github.com/orgs/giantswarm/teams/sig-docs
+user_questions:
+  - Where do I find the API and CLI reference?
+  - Which reference documentation is available?
 ---

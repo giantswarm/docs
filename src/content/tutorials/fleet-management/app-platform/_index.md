@@ -12,4 +12,7 @@ aliases:
 owner:
   - https://github.com/orgs/giantswarm/teams/team-honeybadger
 last_review_date: 2024-10-28
+user_questions:
+  - How do I deploy and manage apps across my clusters?
+  - What can the app platform do for me?
 ---

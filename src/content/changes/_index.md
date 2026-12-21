@@ -8,4 +8,7 @@ weight: 90
 last_review_date: 2024-02-23
 owner:
   - https://github.com/orgs/giantswarm/teams/sig-docs
+user_questions:
+  - Where do I find the release notes?
+  - What changed in the latest platform release?
 ---

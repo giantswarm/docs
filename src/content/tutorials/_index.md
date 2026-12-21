@@ -8,4 +8,7 @@ menu:
 last_review_date: 2025-09-19
 owner:
   - https://github.com/orgs/giantswarm/teams/sig-docs
+user_questions:
+  - Where do I find step-by-step guides?
+  - Which how-to guides are available?
 ---

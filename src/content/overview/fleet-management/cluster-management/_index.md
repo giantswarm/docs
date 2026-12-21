@@ -11,4 +11,7 @@ aliases:
 last_review_date: 2025-07-01
 owner:
   - https://github.com/orgs/giantswarm/teams/sig-product
+user_questions:
+  - How are clusters created and managed on the platform?
+  - What are the main concepts behind cluster management?
 ---

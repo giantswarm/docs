@@ -8,4 +8,7 @@ weight: 20
 last_review_date: 2025-09-19
 owner:
   - https://github.com/orgs/giantswarm/teams/sig-docs
+user_questions:
+  - How do we get started with Giant Swarm?
+  - What are the first steps after we get access to the platform?
 ---

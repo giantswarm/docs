@@ -10,6 +10,9 @@ menu:
 last_review_date: 2024-10-29
 owner:
   - https://github.com/orgs/giantswarm/teams/team-planeteers
+user_questions:
+  - Where are the cluster chart values documented?
+  - Which chart creates a cluster on my provider?
 ---
 
 Note that we maintain one provider-agnostic chart named `cluster` that has most configuration options, while the provider-specific ones (named in the form `cluster-PROVIDER`) only add options specific to the respective provider.
