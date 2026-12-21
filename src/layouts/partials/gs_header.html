@@ -293,6 +293,15 @@
 
 <div class="gs-search__loading" hidden="">Searching…</div>
 
+<!--
+  The gateway's spelling correction. It sits above the results rather than in
+  the empty state, because a typo that still matches pages needs it most.
+  gs_scripts.js fills the button in as text and shows the block.
+-->
+<div class="gs-search__suggestion" hidden="">
+  Did you mean <button class="gs-search__suggestion-term" type="button"></button>?
+</div>
+
 <div class="gs-search__results" aria-busy="false">
   <!--
     A sample result. The website renders its results with JavaScript, so
