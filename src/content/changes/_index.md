@@ -5,7 +5,7 @@ menu:
   principal:
     identifier: changes
 weight: 90
-last_review_date: 2024-02-23
+last_review_date: 2026-12-21
 owner:
   - https://github.com/orgs/giantswarm/teams/sig-docs
 user_questions:

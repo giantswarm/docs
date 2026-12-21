@@ -6,7 +6,7 @@ menu:
   principal:
     parent: tutorials
     identifier: tutorials-storage
-last_review_date: 2025-07-03
+last_review_date: 2026-12-21
 owner:
   - https://github.com/orgs/giantswarm/teams/sig-docs
   - https://github.com/orgs/giantswarm/teams/team-phoenix
