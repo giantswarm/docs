@@ -1,0 +1,90 @@
+# A local replica of the docs search stack, for measuring a ranking change
+# before it is deployed. Driven by sweep.sh, which is the only supported way
+# to run it: it generates build/search.js and build/nginx.conf, which the
+# gateway below mounts.
+#
+# The eval client runs inside the network, so nothing is published to the host.
+networks:
+  default:
+    ipam:
+      config:
+        # Inside the range nginx.conf trusts for X-Forwarded-For.
+        - subnet: 100.64.252.0/24
+
+services:
+  sitesearch-app:
+    image: gsoci.azurecr.io/giantswarm/opensearch:3.10.1
+    environment:
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: "true"
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      # The real corpus is far larger than the gateway's test fixtures.
+      OPENSEARCH_JAVA_OPTS: -Xms1g -Xmx1g
+    volumes:
+      - opensearch-data:/usr/share/opensearch/data
+
+  # nginx.conf names these two and resolves them at startup, so the gateway
+  # will not start without them. Nothing in the eval touches either.
+  docs-app:
+    image: gsoci.azurecr.io/giantswarm/nginx-unprivileged:1.31-alpine
+  coredns.kube-system.svc.cluster.local:
+    image: gsoci.azurecr.io/giantswarm/nginx-unprivileged:1.31-alpine
+
+  docs-proxy:
+    build: ./proxy
+    volumes:
+      # Mounted rather than baked in, so a new field list only needs the
+      # container recreated, not the image rebuilt.
+      - ./build/search.js:/etc/nginx/search.js:ro
+      - ./build/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - sitesearch-app
+      - docs-app
+      - coredns.kube-system.svc.cluster.local
+
+  # One indexer run per site, with the same image and the same environment as
+  # the production CronJobs in docs-indexer, so the index is built the way
+  # production builds it.
+  indexer-docs:
+    image: gsoci.azurecr.io/giantswarm/docs-indexer:${INDEXER_TAG:-4.6.0}
+    command: ["hugo"]
+    environment:
+      OPENSEARCH_ENDPOINT: http://sitesearch-app:9200/
+      BASE_URL: https://docs.giantswarm.io
+      REPOSITORY_HANDLE: giantswarm/docs
+      REPOSITORY_BRANCH: main
+      REPOSITORY_SUBFOLDER: src/content
+      INDEX_NAME: docs
+      TYPE_LABEL: Documentation
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    depends_on:
+      - sitesearch-app
+
+  indexer-handbook:
+    image: gsoci.azurecr.io/giantswarm/docs-indexer:${INDEXER_TAG:-4.6.0}
+    command: ["hugo"]
+    environment:
+      OPENSEARCH_ENDPOINT: http://sitesearch-app:9200/
+      BASE_URL: https://handbook.giantswarm.io
+      REPOSITORY_HANDLE: giantswarm/handbook
+      REPOSITORY_BRANCH: main
+      REPOSITORY_SUBFOLDER: content
+      INDEX_NAME: handbook
+      TYPE_LABEL: Handbook
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    depends_on:
+      - sitesearch-app
+
+  # run.py from the parent directory, unchanged. sweep.sh copies it and the
+  # query sets into work/, rewriting only each set's endpoint to point here
+  # instead of at production.
+  eval:
+    image: python:3.15-alpine
+    working_dir: /eval
+    volumes:
+      - ./work:/eval
+    depends_on:
+      - docs-proxy
+
+volumes:
+  opensearch-data:
