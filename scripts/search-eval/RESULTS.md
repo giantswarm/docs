@@ -112,3 +112,59 @@ giantswarm/docs#3715 had already suspected and this measurement confirms.
 
 No further rewording was attempted on either. Iterating wording until a query
 passes is the thing this measurement exists to prevent.
+
+---
+
+# Questions on the section landing pages (2026-12-21)
+
+**Verdict: no change on any of the three query sets. One topic query of twelve
+is fixed. The problem this was aimed at was mostly already solved by the title
+boost.**
+
+## What was measured
+
+19 `_index.md` section landing pages had no `user_questions`. Two questions
+each were added, describing what the section answers rather than what any
+article under it does.
+
+| Set | Baseline | Candidate |
+| --- | --- | --- |
+| gate (32) | 30 | 30 |
+| tuning (60) | 58 | 58 |
+| held-out (32) | 19 | 19 |
+
+Identical throughout. The baseline is the merged state of the reader-phrasing
+work above, and it reproduced at 58 before anything else was read.
+
+Nothing moving is the important half of the answer: 38 questions on pages as
+broad as "Overview" and "Tutorials" displaced nothing from any top 5. That was
+the real risk and it did not happen.
+
+## Why the sets cannot see this change, and what can
+
+All three sets are task-shaped, and `run.py` matches an expected page by
+substring, so a child page answering counts as a hit for its parent. Neither
+property can answer what this work is for: whether a reader searching for a
+section by name lands on the page that lays the section out.
+
+`eval/topics.py` in the rig asks that directly, by exact url, for twelve topic
+queries.
+
+| | Before | After |
+| --- | --- | --- |
+| topics returning their own landing page | 11 of 12 | 12 of 12 |
+
+The one fixed is `platform api`, where `/reference/platform-api/` had been
+beaten by `/getting-started/access-to-platform-api/`.
+
+## The premise was largely wrong
+
+The issue says those pages "have nothing for the query to match except their
+title". True, and the title turns out to be enough: the gateway boosts
+`title^5` and a topic query is close to a page's title, which is why 11 of 12
+worked with no questions at all.
+
+Worth carrying into the remaining `user_questions` work: a page whose title
+already matches how readers name the topic gains little from questions. The
+gain is where the reader's word and the page's title differ, which is what the
+reader-phrasing work above was about and this was not.
