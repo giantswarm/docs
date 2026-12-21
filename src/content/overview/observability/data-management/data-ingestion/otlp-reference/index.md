@@ -17,6 +17,8 @@ user_questions:
   - Which OpenTelemetry SDK environment variables should I set?
   - How is OTLP data routed to a tenant?
   - What is the X-Scope-OrgID header used for in OTLP ingestion?
+  - How do I send traces from my application to the observability platform?
+  - Where do I point my OpenTelemetry instrumentation?
 ---
 
 This page describes the OpenTelemetry Protocol (OTLP) ingestion interface of the Giant Swarm Observability Platform. It documents the gateway endpoints and ports, the SDK environment variables the platform recognizes, and how OTLP data is routed to a tenant.

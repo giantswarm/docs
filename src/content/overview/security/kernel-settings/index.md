@@ -11,6 +11,8 @@ menu:
     identifier: overview-security-kernel-settings
 user_questions:
   - How is the Linux kernel of cluster nodes configured?
+  - Which sysctl values are set on the cluster nodes?
+  - How are the kernel parameters on cluster nodes tuned?
 last_review_date: 2025-07-14
 aliases:
   - /advanced/security/kernel-settings

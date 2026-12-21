@@ -25,6 +25,8 @@ user_questions:
   - What are the limitations around secrets when configuring them for an App?
   - How are configuration values stored and referenced in the Control Plane?
   - How can I provide configuration values for apps?
+  - If the same value is set at two configuration levels, which one wins?
+  - What happens when two configuration levels set conflicting values?
 last_review_date: 2026-10-06
 ---
 

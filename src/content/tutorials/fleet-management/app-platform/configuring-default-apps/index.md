@@ -18,6 +18,8 @@ user_questions:
   - How can I customize default apps configuration?
   - How can I pass custom values to default apps?
   - How can I configure aws-ebs-csi-driver?
+  - How do I change the configuration of the apps that come with every cluster?
+  - Can I configure the apps that are installed out of the box?
 last_review_date: 2026-10-06
 ---
 

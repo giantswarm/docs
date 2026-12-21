@@ -20,6 +20,9 @@ user_questions:
   - How do I configure a different cache TTL per DNS zone?
   - How do I add an extra DNS zone to CoreDNS?
   - How do I migrate to the new CoreDNS values interface?
+  - How do I change the DNS resolution settings in my cluster?
+  - How do I forward name resolution for a domain to another DNS server?
+  - How do I change the way pods look up hostnames?
 last_review_date: 2026-09-01
 owner:
   - https://github.com/orgs/giantswarm/teams/team-phoenix
