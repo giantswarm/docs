@@ -10,7 +10,7 @@ menu:
 weight: 500
 owner:
   - https://github.com/orgs/giantswarm/teams/team-honeybadger
-last_review_date: 2026-12-02
+last_review_date: 2026-12-21
 user_questions:
   - What's the meaning of a specific Kubernetes resource label?
 ---
@@ -22,6 +22,12 @@ user_questions:
 As an additional source, our Go library [k8smetadata](https://github.com/giantswarm/k8smetadata) contains a list of labels and annotations that we use in our Go code.
 
 Common Kubernetes labels are explained on the upstream documentation page [Well-Known Labels, Annotations and Taints](https://kubernetes.io/docs/reference/labels-annotations-taints/).
+
+### app.giantswarm.io/deployment
+
+Set by cluster-manager on every resource of an app deployment it creates in an organization namespace: the Flux `HelmRelease`, its `OCIRepository`, and the deployment's values and registry pull Secrets. The value is the name of the deployment's `HelmRelease`.
+
+cluster-manager overwrites or deletes a Secret of a deployment only if the Secret carries this label with the deployment's name.
 
 ### app.giantswarm.io/kind
 
