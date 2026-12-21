@@ -1,5 +1,5 @@
 ---
-title: Konfiguration CRD schema reference (group konfigure.giantswarm.io)
+title: Konfiguration custom resource (CR) schema reference (group konfigure.giantswarm.io)
 diataxis_content_type: reference
 linkTitle: Konfiguration
 description: |

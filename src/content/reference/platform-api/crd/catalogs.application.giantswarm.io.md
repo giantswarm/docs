@@ -1,5 +1,5 @@
 ---
-title: Catalog CRD schema reference (group application.giantswarm.io)
+title: Catalog custom resource (CR) schema reference (group application.giantswarm.io)
 diataxis_content_type: reference
 linkTitle: Catalog
 description: |

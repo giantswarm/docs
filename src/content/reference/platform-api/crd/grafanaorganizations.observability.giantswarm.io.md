@@ -1,5 +1,5 @@
 ---
-title: GrafanaOrganization CRD schema reference (group observability.giantswarm.io)
+title: GrafanaOrganization custom resource (CR) schema reference (group observability.giantswarm.io)
 diataxis_content_type: reference
 linkTitle: GrafanaOrganization
 description: |

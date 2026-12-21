@@ -1,5 +1,5 @@
 ---
-title: PolicyExceptionDraft CRD schema reference (group policy.giantswarm.io)
+title: PolicyExceptionDraft custom resource (CR) schema reference (group policy.giantswarm.io)
 diataxis_content_type: reference
 linkTitle: PolicyExceptionDraft
 description: |

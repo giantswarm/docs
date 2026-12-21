@@ -1,5 +1,5 @@
 ---
-title: AppCatalog CRD schema reference (group application.giantswarm.io)
+title: AppCatalog custom resource (CR) schema reference (group application.giantswarm.io)
 diataxis_content_type: reference
 linkTitle: AppCatalog
 description: |

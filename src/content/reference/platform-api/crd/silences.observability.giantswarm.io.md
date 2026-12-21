@@ -1,5 +1,5 @@
 ---
-title: Silence CRD schema reference (group observability.giantswarm.io)
+title: Silence custom resource (CR) schema reference (group observability.giantswarm.io)
 diataxis_content_type: reference
 linkTitle: Silence
 description: |
