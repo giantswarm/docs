@@ -18,6 +18,9 @@ crd:
     - v1alpha1
   topics:
 layout: crd
+user_questions:
+  - Which fields does a PolicyException take?
+  - How does a PolicyException say which workloads it exempts?
 owner:
   - https://github.com/orgs/giantswarm/teams/team-shield
 aliases:

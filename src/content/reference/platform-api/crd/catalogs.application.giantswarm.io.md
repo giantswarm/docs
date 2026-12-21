@@ -21,6 +21,9 @@ crd:
   deprecation:
     info: Use Flux sources (OCIRepository or HelmRepository) for new deployments. The existing Catalog reconciliation continues to work. For the timeline and migration path, see &lt;a href=&#34;/overview/fleet-management/app-management/app-platform-deprecation/&#34;&gt;App Platform deprecation&lt;/a&gt;.
 layout: crd
+user_questions:
+  - How does a Catalog say where its charts are stored?
+  - Which fields configure a Catalog and its repositories?
 owner:
   - https://github.com/orgs/giantswarm/teams/team-honeybadger
 aliases:

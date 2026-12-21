@@ -19,6 +19,9 @@ crd:
   topics:
     - configuration
 layout: crd
+user_questions:
+  - What does a KonfigurationSchema hold?
+  - Which fields does a KonfigurationSchema define?
 owner:
   - https://github.com/orgs/giantswarm/teams/team-honeybadger
 aliases:

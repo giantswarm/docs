@@ -21,6 +21,9 @@ crd:
   deprecation:
     info: Use Flux HelmRelease and OCIRepository for new deployments. The existing Chart reconciliation continues to work. For the timeline and migration path, see &lt;a href=&#34;/overview/fleet-management/app-management/app-platform-deprecation/&#34;&gt;App Platform deprecation&lt;/a&gt;.
 layout: crd
+user_questions:
+  - What does the Chart resource represent?
+  - Where does a Chart point at the tarball it installs?
 owner:
   - https://github.com/orgs/giantswarm/teams/team-honeybadger
 aliases:

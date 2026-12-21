@@ -18,6 +18,9 @@ crd:
     - v1alpha1
   topics:
 layout: crd
+user_questions:
+  - Which policies and targets does a PolicyExceptionDraft name?
+  - What is a PolicyExceptionDraft?
 owner:
   - https://github.com/orgs/giantswarm/teams/team-shield
 aliases:

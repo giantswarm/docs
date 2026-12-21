@@ -13,20 +13,23 @@ crd:
   technical_name: mcpservers.muster.giantswarm.io
   scope: Namespaced
   source_repository: https://github.com/giantswarm/muster
-  source_repository_ref: v5.74.1
+  source_repository_ref: v5.79.0
   versions:
     - v1alpha1
   topics:
     - managementcluster
     - agent-platform
 layout: crd
+user_questions:
+  - What does an MCPServer define?
+  - How is an MCP server's command, environment and auth configured?
 owner:
   - https://github.com/orgs/giantswarm/teams/team-bumblebee
 aliases:
   - /use-the-api/management-api/crd/mcpservers.muster.giantswarm.io/
 technical_name: mcpservers.muster.giantswarm.io
 source_repository: https://github.com/giantswarm/muster
-source_repository_ref: v5.74.1
+source_repository_ref: v5.79.0
 ---
 
 # MCPServer
@@ -1058,8 +1061,9 @@ trusts the local cluster&rsquo;s Dex, sent as Dex&rsquo;s connector_id parameter
 Required for a person&rsquo;s exchange. A delegated caller&rsquo;s exchange sends
 none: it goes to the Dex that issued the delegated token, which verifies
 it with its own keys, so a server only delegated callers reach may leave
-it empty. With IDJAG it is optional: unset, each request names the
-connector the person signed in through, read from the Dex subject.
+it empty. With IDJAG it is optional: unset, no connector_id is sent and
+Dex reads the connector from the subject token; set, Dex serves only
+people signed in through that connector.
 Example: &ldquo;cluster-a-dex&rdquo;</p>
 
 </div>
@@ -1174,11 +1178,14 @@ backend that registered muster under another client ID.</p>
 <div class="property-body">
 <div class="property-meta">
 <span class="property-type">string</span>
-<span class="property-required">Required</span>
+
 </div>
 
 <div class="property-description">
-<p>Issuer is the exact backend issuer, including any trailing slash.</p>
+<p>Issuer is the exact backend issuer, including any trailing slash. When
+unset, it is the only authorization server listed in the backend&rsquo;s
+RFC 9728 protected resource metadata, which must be on the backend&rsquo;s
+origin. When set, it pins the issuer: the metadata must list it.</p>
 
 </div>
 
@@ -1192,11 +1199,13 @@ backend that registered muster under another client ID.</p>
 <div class="property-body">
 <div class="property-meta">
 <span class="property-type">string</span>
-<span class="property-required">Required</span>
+
 </div>
 
 <div class="property-description">
-<p>Resource is the RFC 8707 identifier served by this backend.</p>
+<p>Resource is the RFC 8707 identifier served by this backend. When unset,
+it is the resource named in the backend&rsquo;s RFC 9728 protected resource
+metadata. When set, it pins the resource: the metadata must name it.</p>
 
 </div>
 

@@ -13,20 +13,23 @@ crd:
   technical_name: silences.observability.giantswarm.io
   scope: Namespaced
   source_repository: https://github.com/giantswarm/silence-operator
-  source_repository_ref: v0.22.0
+  source_repository_ref: v0.23.0
   versions:
     - v1alpha2
   topics:
     - managementcluster
     - observability
 layout: crd
+user_questions:
+  - How does a Silence match the alerts it covers?
+  - Which fields set a Silence's start and end?
 owner:
   - https://github.com/orgs/giantswarm/teams/team-atlas
 aliases:
   - /use-the-api/management-api/crd/silences.observability.giantswarm.io/
 technical_name: silences.observability.giantswarm.io
 source_repository: https://github.com/giantswarm/silence-operator
-source_repository_ref: v0.22.0
+source_repository_ref: v0.23.0
 ---
 
 # Silence

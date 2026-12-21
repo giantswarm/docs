@@ -19,6 +19,9 @@ crd:
   topics:
     - configuration
 layout: crd
+user_questions:
+  - What does a Konfiguration configure?
+  - How does a Konfiguration name its sources and targets?
 owner:
   - https://github.com/orgs/giantswarm/teams/team-honeybadger
 aliases:
