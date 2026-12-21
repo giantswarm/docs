@@ -3,6 +3,7 @@ title: Workflow CRD schema reference (group muster.giantswarm.io)
 diataxis_content_type: reference
 linkTitle: Workflow
 description: |
+  Schema reference for the Workflow custom resource (CR), full name workflows.muster.giantswarm.io.
   Workflow is the Schema for the workflows API
 weight: 100
 crd:

@@ -3,6 +3,7 @@ title: PolicyException CRD schema reference (group policy.giantswarm.io)
 diataxis_content_type: reference
 linkTitle: PolicyException
 description: |
+  Schema reference for the PolicyException custom resource (CR), full name policyexceptions.policy.giantswarm.io.
   PolicyException is the Schema for the policyexceptions API
 weight: 100
 crd:

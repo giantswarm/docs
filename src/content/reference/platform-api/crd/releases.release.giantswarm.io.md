@@ -3,6 +3,7 @@ title: Release CRD schema reference (group release.giantswarm.io)
 diataxis_content_type: reference
 linkTitle: Release
 description: |
+  Schema reference for the Release custom resource (CR), full name releases.release.giantswarm.io.
   Release is a Kubernetes resource (CR) representing a Giant Swarm workload cluster release.
 weight: 100
 crd:

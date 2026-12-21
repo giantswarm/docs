@@ -3,6 +3,7 @@ title: KonfigurationSchema CRD schema reference (group konfigure.giantswarm.io)
 diataxis_content_type: reference
 linkTitle: KonfigurationSchema
 description: |
+  Schema reference for the KonfigurationSchema custom resource (CR), full name konfigurationschemas.konfigure.giantswarm.io.
   KonfigurationSchema is the Schema for the konfigurationschemas API.
 weight: 100
 crd:

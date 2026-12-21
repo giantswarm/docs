@@ -3,10 +3,9 @@ title: {{ .Title }} CRD schema reference (group {{ .Group }})
 diataxis_content_type: reference
 linkTitle: {{ .Title }}
 description: |
+  Schema reference for the {{ .Title }} custom resource (CR), full name {{ .NamePlural }}.{{ .Group }}.
 {{- if .Description }}
 {{ .Description | indent 2 }}
-{{- else }}
-  Custom resource definition (CRD) schema reference page for the {{ .Title }} resource ({{ .NamePlural }}.{{ .Group }}), as part of the Giant Swarm platform API documentation.
 {{- end }}
 weight: {{ .Weight }}
 crd:
