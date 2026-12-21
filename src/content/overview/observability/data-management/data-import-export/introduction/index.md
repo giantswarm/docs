@@ -9,7 +9,7 @@ menu:
   principal:
     parent: overview-observability-data-management-data-import-export
     identifier: overview-observability-data-management-data-import-export-introduction
-last_review_date: 2025-10-20
+last_review_date: 2026-12-21
 owner:
   - https://github.com/orgs/giantswarm/teams/team-atlas
 user_questions:
