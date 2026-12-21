@@ -24,6 +24,9 @@ source_repositories:
           replaced_by:
             full_name: catalogs.application.giantswarm.io
             short_name: Catalog
+        user_questions:
+          - What replaced the AppCatalog resource?
+          - Which fields did an AppCatalog carry?
       appcatalogentries.application.giantswarm.io:
         owner:
           - https://github.com/orgs/giantswarm/teams/team-honeybadger
@@ -31,6 +34,9 @@ source_repositories:
           - apps
         deprecation:
           info: Use Flux sources (OCIRepository or HelmRepository) for new deployments. The existing reconciliation continues to work. For the timeline and migration path, see <a href="/overview/fleet-management/app-management/app-platform-deprecation/">App Platform deprecation</a>.
+        user_questions:
+          - What does an AppCatalogEntry record about an app version?
+          - Where do I see the restrictions an app version declares?
       apps.application.giantswarm.io:
         owner:
           - https://github.com/orgs/giantswarm/teams/team-honeybadger
@@ -38,6 +44,9 @@ source_repositories:
           - apps
         deprecation:
           info: Use Flux HelmRelease and OCIRepository for new deployments. The existing App reconciliation continues to work. For the timeline and migration path, see <a href="/overview/fleet-management/app-management/app-platform-deprecation/">App Platform deprecation</a>.
+        user_questions:
+          - Which fields can I set on an App resource?
+          - Where are an App's install, upgrade and rollback options listed?
       catalogs.application.giantswarm.io:
         owner:
           - https://github.com/orgs/giantswarm/teams/team-honeybadger
@@ -45,6 +54,9 @@ source_repositories:
           - apps
         deprecation:
           info: Use Flux sources (OCIRepository or HelmRepository) for new deployments. The existing Catalog reconciliation continues to work. For the timeline and migration path, see <a href="/overview/fleet-management/app-management/app-platform-deprecation/">App Platform deprecation</a>.
+        user_questions:
+          - How does a Catalog say where its charts are stored?
+          - Which fields configure a Catalog and its repositories?
       charts.application.giantswarm.io:
         owner:
           - https://github.com/orgs/giantswarm/teams/team-honeybadger
@@ -52,6 +64,9 @@ source_repositories:
           - apps
         deprecation:
           info: Use Flux HelmRelease and OCIRepository for new deployments. The existing Chart reconciliation continues to work. For the timeline and migration path, see <a href="/overview/fleet-management/app-management/app-platform-deprecation/">App Platform deprecation</a>.
+        user_questions:
+          - What does the Chart resource represent?
+          - Where does a Chart point at the tarball it installs?
   - url: https://github.com/giantswarm/config-controller
     organization: giantswarm
     short_name: config-controller
@@ -78,6 +93,9 @@ source_repositories:
         topics:
           - managementcluster
           - observability
+        user_questions:
+          - How does a Silence match the alerts it covers?
+          - Which fields set a Silence's start and end?
   - url: https://github.com/giantswarm/observability-operator
     organization: giantswarm
     short_name: observability-operator
@@ -93,6 +111,9 @@ source_repositories:
         topics:
           - managementcluster
           - observability
+        user_questions:
+          - What does a GrafanaOrganization configure?
+          - How are tenants and RBAC expressed on a GrafanaOrganization?
   - url: https://github.com/giantswarm/release-operator
     organization: giantswarm
     short_name: release-operator
@@ -108,6 +129,9 @@ source_repositories:
         topics:
           - managementcluster
           - workloadcluster
+        user_questions:
+          - Which components and apps does a Release list?
+          - Where is a Release's end of life date recorded?
   - url: https://github.com/giantswarm/organization-operator
     organization: giantswarm
     short_name: organization-operator
@@ -122,6 +146,9 @@ source_repositories:
           - https://github.com/orgs/giantswarm/teams/team-shield
         topics:
           - managementcluster
+        user_questions:
+          - What does an Organization map to in the cluster?
+          - How does an Organization list its admins and capabilities?
   - url: https://github.com/giantswarm/apiextensions
     organization: giantswarm
     short_name: apiextensions
@@ -278,6 +305,9 @@ source_repositories:
           - https://github.com/orgs/giantswarm/teams/team-shield
         topics:
           - managementcluster
+        user_questions:
+          - What does a RoleBindingTemplate define?
+          - How does a RoleBindingTemplate scope the bindings it creates?
   - url: https://github.com/giantswarm/kyverno-policy-operator
     organization: giantswarm
     short_name: kyverno-policy-operator
@@ -290,6 +320,9 @@ source_repositories:
       policyexceptions.policy.giantswarm.io:
         owner:
           - https://github.com/orgs/giantswarm/teams/team-shield
+        user_questions:
+          - Which fields does a PolicyException take?
+          - How does a PolicyException say which workloads it exempts?
   - url: https://github.com/giantswarm/exception-recommender
     organization: giantswarm
     short_name: exception-recommender
@@ -302,6 +335,9 @@ source_repositories:
       policyexceptiondrafts.policy.giantswarm.io:
         owner:
           - https://github.com/orgs/giantswarm/teams/team-shield
+        user_questions:
+          - Which policies and targets does a PolicyExceptionDraft name?
+          - What is a PolicyExceptionDraft?
   - url: https://github.com/giantswarm/konfigure-operator
     organization: giantswarm
     short_name: konfigure-operator
@@ -316,11 +352,17 @@ source_repositories:
           - https://github.com/orgs/giantswarm/teams/team-honeybadger
         topics:
           - configuration
+        user_questions:
+          - What does a KonfigurationSchema hold?
+          - Which fields does a KonfigurationSchema define?
       konfigurations.konfigure.giantswarm.io:
         owner:
           - https://github.com/orgs/giantswarm/teams/team-honeybadger
         topics:
           - configuration
+        user_questions:
+          - What does a Konfiguration configure?
+          - How does a Konfiguration name its sources and targets?
   - url: https://github.com/giantswarm/muster
     organization: giantswarm
     short_name: muster
@@ -336,9 +378,16 @@ source_repositories:
         topics:
           - managementcluster
           - agent-platform
+        user_questions:
+          - What does a Workflow define?
+          - How does a Workflow describe its steps and failure handling?
       mcpservers.muster.giantswarm.io:
         owner:
           - https://github.com/orgs/giantswarm/teams/team-bumblebee
         topics:
           - managementcluster
           - agent-platform
+
+        user_questions:
+          - What does an MCPServer define?
+          - How is an MCP server's command, environment and auth configured?

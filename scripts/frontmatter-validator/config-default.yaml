@@ -85,7 +85,6 @@ directory_overrides:
       - NO_FULL_STOP_DESCRIPTION
       - NO_LINK_TITLE
       - NO_OWNER
-      - NO_USER_QUESTIONS
       - SHORT_DESCRIPTION
       - NO_LAST_REVIEW_DATE
       - REVIEW_TOO_LONG_AGO

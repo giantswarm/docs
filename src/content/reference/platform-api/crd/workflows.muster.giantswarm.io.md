@@ -13,20 +13,23 @@ crd:
   technical_name: workflows.muster.giantswarm.io
   scope: Namespaced
   source_repository: https://github.com/giantswarm/muster
-  source_repository_ref: v5.74.1
+  source_repository_ref: v5.79.0
   versions:
     - v1alpha1
   topics:
     - managementcluster
     - agent-platform
 layout: crd
+user_questions:
+  - What does a Workflow define?
+  - How does a Workflow describe its steps and failure handling?
 owner:
   - https://github.com/orgs/giantswarm/teams/team-bumblebee
 aliases:
   - /use-the-api/management-api/crd/workflows.muster.giantswarm.io/
 technical_name: workflows.muster.giantswarm.io
 source_repository: https://github.com/giantswarm/muster
-source_repository_ref: v5.74.1
+source_repository_ref: v5.79.0
 ---
 
 # Workflow

@@ -168,3 +168,75 @@ Worth carrying into the remaining `user_questions` work: a page whose title
 already matches how readers name the topic gains little from questions. The
 gain is where the reader's word and the page's title differ, which is what the
 reader-phrasing work above was about and this was not.
+
+---
+
+# Questions on the generated CRD reference pages (2026-12-21)
+
+**Verdict: no change on the three query sets. Nothing became findable that
+was not already. Four of the six field-list queries that already reached
+their CRD page moved up, two of them from the bottom of the first page to
+the top.**
+
+## What was measured
+
+The 16 generated CRD reference pages had no `user_questions` and could not be
+given any by hand. crd-docs-generator v0.13.0 lets the generator config carry
+them, so 32 were added there, two per resource.
+
+| Set | Baseline | Candidate |
+| --- | --- | --- |
+| gate (32) | 30 | 30 |
+| tuning (60) | 58 | 58 |
+| held-out (32) | 19 | 19 |
+
+Identical. None of the three sets asks a CRD question, so this is a check that
+nothing was displaced rather than a measurement of the change. It is the check
+that mattered most: the risk was schema references rising above tutorials on
+task-shaped queries, and that did not happen.
+
+## What the change actually did
+
+`eval/crd-check.py` in the rig asks ten field-list queries by exact url. Nine
+are deliberately worded unlike the questions that were added, because a query
+that echoes its own answer tests string overlap rather than search. The tenth
+echoes and is marked as such.
+
+| Query | Baseline | Candidate |
+| --- | --- | --- |
+| catalog repositories field | 5 | 1 |
+| release components list schema | 4 | 1 |
+| mcpserver custom resource reference | 5 | 3 |
+| silence matchers field | 3 | 2 |
+| policy exception schema | 2 | 2 |
+| rolebindingtemplate scope options | 1 | 1 |
+| app CR spec reference | absent | absent |
+| what properties does the App custom resource have | absent | absent |
+| grafana organization custom resource fields | absent | absent |
+| which fields can I set when deploying an app (echo) | absent | 3 |
+
+Six of the nine non-echo queries reached the page before and the same six
+reach it after. The only query that crossed into the top 5 is the one that
+nearly quotes a question that was added, which proves little.
+
+The rank movement is the real result, and it is attributable: the rig's
+baseline reproduced production's ranks exactly, query for query, so the same
+engine and the same corpus build sit on both sides of this table and only the
+questions differ.
+
+## Why the three stay absent
+
+Each loses to a page whose title or url carries the query's words.
+`what properties does the App custom resource have` loses to the CRD index
+page rather than to the App page under it. That is the same pattern as a
+landing page losing to an article in the work above, with the specificity
+reversed, and it is a ranking problem rather than a content gap. No wording
+of a question on the App page fixes it.
+
+## On question wording
+
+Written for the reader who wants a field list, not for the reader with a task.
+Measured first: CRD pages already return at rank 1 for their own name, and
+lose every task-shaped query to a tutorial or an overview page, where in five
+of seven cases the page that beats them is the better answer. Questions that
+chased those would have scored as wins on a harness and made search worse.

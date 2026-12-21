@@ -21,6 +21,9 @@ crd:
   deprecation:
     info: Use Flux sources (OCIRepository or HelmRepository) for new deployments. The existing reconciliation continues to work. For the timeline and migration path, see &lt;a href=&#34;/overview/fleet-management/app-management/app-platform-deprecation/&#34;&gt;App Platform deprecation&lt;/a&gt;.
 layout: crd
+user_questions:
+  - What does an AppCatalogEntry record about an app version?
+  - Where do I see the restrictions an app version declares?
 owner:
   - https://github.com/orgs/giantswarm/teams/team-honeybadger
 aliases:

@@ -46,6 +46,12 @@ crd:
 {{- end }}
 {{- end }}
 layout: crd
+{{- with .Metadata.UserQuestions }}
+user_questions:
+{{- range . }}
+  - {{ . | raw -}}
+{{- end }}
+{{- end }}
 owner:
 {{- range .Metadata.Owners }}
   - {{ . -}}
