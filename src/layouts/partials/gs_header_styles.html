@@ -288,6 +288,28 @@ body.gs-search-open { overflow: hidden; }
   padding: 0.75rem 1.25rem 0;
 }
 
+.gs-search__suggestion {
+  color: var(--color-fg-muted);
+  font-size: 0.9rem;
+  padding: 0.75rem 1.25rem 0;
+}
+
+/*
+ * A control, not a destination: it re-runs the search in place. It is a button
+ * so that the keyboard and the screen reader are told so, and it is painted
+ * like a link because that is what a reader expects to click here.
+ */
+.gs-search__suggestion-term {
+  background: none;
+  border: 0;
+  color: var(--color-brand-accent);
+  cursor: pointer;
+  font: inherit;
+  font-weight: var(--weight-bold);
+  padding: 0;
+  text-decoration: underline;
+}
+
 .gs-search__loading,
 .gs-search__error {
   color: var(--color-fg-muted);
