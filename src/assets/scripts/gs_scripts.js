@@ -212,6 +212,8 @@ const search_error = root.querySelector(".gs-search__error");
 const search_more = root.querySelector(".gs-search__more");
 const search_status = root.querySelector(".gs-search__status");
 const search_loading = root.querySelector(".gs-search__loading");
+const search_suggestion = root.querySelector(".gs-search__suggestion");
+const search_suggestion_term = root.querySelector(".gs-search__suggestion-term");
 
 if (search_popup && search_input && search_list) {
   const SEARCH_ENDPOINT = "/searchapi/";
@@ -231,6 +233,9 @@ if (search_popup && search_input && search_list) {
   let docsTotal = 0;
   let docsTotalGte = false;
   let changesHits = [];
+  // The gateway's spelling correction for the query on screen, "" when it
+  // offered none. Only a fresh search changes it, so paging keeps it as it is.
+  let suggestion = "";
   let query = "";
   let controller = null;
   let debounce = null;
@@ -271,6 +276,11 @@ if (search_popup && search_input && search_list) {
       query: query.slice(0, 100),
       resultCount: resultCount,
       durationMs: Date.now() - searchStart,
+      // The correction offered for this search, "" when there was none. It
+      // rides on this event instead of getting one of its own, because the
+      // input debounce would otherwise count one logical search many times
+      // and the ratio of corrections offered to accepted is the whole point.
+      suggestion: suggestion.slice(0, 100),
     };
     if (performedTimer) clearTimeout(performedTimer);
     performedTimer = setTimeout(flushPerformed, 1500);
@@ -445,6 +455,32 @@ if (search_popup && search_input && search_list) {
     return n + (docsTotal === 1 ? " result" : " results");
   }
 
+  function hideSuggestion() {
+    if (search_suggestion) search_suggestion.hidden = true;
+  }
+
+  // "Did you mean" above the results. It is not part of the results markup, so
+  // paging leaves it alone, and it shows whether or not anything matched. The
+  // query that needs it most is the misspelling that still returns hundreds of
+  // pages: "app migraton" finds 898 of them and not one is about migration.
+  function showSuggestion() {
+    if (!search_suggestion || !search_suggestion_term) return;
+    if (!suggestion) {
+      search_suggestion.hidden = true;
+      return;
+    }
+    // textContent rather than the escapeHtml the result fields go through. It
+    // never parses markup, and the term comes from an index built out of a
+    // repository that takes outside pull requests.
+    search_suggestion_term.textContent = suggestion;
+    search_suggestion.hidden = false;
+    // Extend the outcome renderResults has just announced instead of replacing
+    // it. Both writes land in the same task, so the live region speaks once.
+    if (search_status) {
+      announce(search_status.textContent + ' Did you mean "' + suggestion + '"?');
+    }
+  }
+
   function renderResults() {
     // The main query is documentation. Any release note it happens to return is
     // dropped here, because the Changes group comes from the dedicated query.
@@ -505,6 +541,7 @@ if (search_popup && search_input && search_list) {
     if (search_intro) search_intro.hidden = true;
     if (search_zero) search_zero.hidden = true;
     if (search_more) search_more.hidden = true;
+    hideSuggestion();
     const message = "Search is unavailable right now.";
     if (search_error) {
       const url = "https://www.google.com/search?q=" + encodeURIComponent("site:docs.giantswarm.io " + query);
@@ -534,6 +571,7 @@ if (search_popup && search_input && search_list) {
       docsTotal = 0;
       docsTotalGte = false;
       changesHits = [];
+      suggestion = "";
       searchStart = Date.now();
     }
 
@@ -549,6 +587,7 @@ if (search_popup && search_input && search_list) {
       if (search_zero) search_zero.hidden = true;
       if (search_error) search_error.hidden = true;
       if (search_more) search_more.hidden = true;
+      hideSuggestion();
       // The box was cleared or shortened below the minimum. A search that already
       // rendered (often a zero-result one the reader is about to retype) is still
       // worth recording, so flush it instead of dropping it.
@@ -579,6 +618,12 @@ if (search_popup && search_input && search_list) {
         docsTotal = total.value || 0;
         docsTotalGte = total.relation === "gte";
         docsHits = docsHits.concat(page);
+        // Both queries carry the same correction, because a suggester is not
+        // narrowed by the query's filters. This is the main one. Paging must
+        // not disturb what the reader is already looking at.
+        if (!append) {
+          suggestion = data && typeof data.suggestion === "string" ? data.suggestion : "";
+        }
       });
     const tasks = [docsTask];
     if (!append) {
@@ -613,6 +658,7 @@ if (search_popup && search_input && search_list) {
       }
       renderResults();
       if (!append) {
+        showSuggestion();
         schedulePerformed(docsHits.length + changesHits.length);
       }
     });
@@ -666,6 +712,25 @@ if (search_popup && search_input && search_list) {
     search_more.addEventListener("click", function(event) {
       event.preventDefault();
       runSearch(true);
+    });
+  }
+  if (search_suggestion_term) {
+    // Accepting a correction replaces the query, so the box and the results
+    // agree afterwards and the reader can edit from there.
+    search_suggestion_term.addEventListener("click", function() {
+      const accepted = suggestion;
+      if (!accepted) return;
+      // The search being corrected is a real search. runSearch would otherwise
+      // overwrite its pending event with the corrected one.
+      flushPerformed();
+      track("Docs.Search.SuggestionAccepted", {
+        query: renderedQuery.slice(0, 100),
+        suggestion: accepted.slice(0, 100),
+      });
+      search_input.value = accepted;
+      search_input.focus();
+      clearTimeout(debounce);
+      runSearch(false);
     });
   }
 
