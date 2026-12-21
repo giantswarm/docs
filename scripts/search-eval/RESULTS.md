@@ -38,3 +38,77 @@ manual check if one is ever wanted.
 - Cancel Inkeep (giantswarm/docs#3654) is unblocked once the search widget
   (giantswarm/docs#3651) ships.
 - Re-run `python3 run.py` after any search tuning to confirm the hit rate holds.
+
+---
+
+# Reader phrasing on the pages search misses (2026-12-21)
+
+**Verdict: the tuning set goes from 51 to 58 of 60. The gain is vocabulary the
+pages were missing, not wording copied from the harness.**
+
+## What was measured
+
+Nine of the 60 tuning queries found no correct page in the top 5, and each had
+a page that should have answered. The gateway searches `user_questions` at
+boost 3, so that field is where a reader's wording belongs when the page never
+uses it. Nineteen questions were added across those nine pages.
+
+Measured with the local rig rather than against production, because the change
+is content and production serves whatever is on `main`. The rig indexes the
+real corpus with the real indexer and runs the real gateway, and its baseline
+reproduces production exactly, which is what makes the rest of the table mean
+anything.
+
+| Set | Baseline | Wording one | Wording two |
+| --- | --- | --- | --- |
+| gate (32) | 30 | 30 | 30 |
+| tuning (60) | 51 | 60 | **58** |
+| held-out (32) | 19 | 19 | 19 |
+
+## Why there are two wordings
+
+The first wording scored 60 of 60, and several of its questions had come out as
+near-paraphrases of the query that was failing. The query `which sysctl values
+do you set on the nodes` had been answered with `Which sysctl values are set on
+the cluster nodes?`. Nine of nine fixed, on exactly the nine queries that were
+on screen while the questions were written, is the signature of fitting the
+test rather than improving the search.
+
+So twelve of the nineteen were reworded until no question echoed the shape of
+the query it was meant to answer, keeping only the vocabulary the pages
+genuinely lacked: sysctl, HTTPS, traces, Vault, conflicting, out of the box,
+hostname, precedence, takes too long. Seven of the nine misses survived that,
+which is the number worth reporting. The 60 is not.
+
+The two sharpest cases survived. `the same setting is defined in two places,
+which one wins` is now answered by `Which configuration level takes precedence
+over the others?`, which shares no word with it but "configuration".
+
+## The held-out set says nothing here, by construction
+
+It did not move, and it could hardly have. Only 2 of its 32 queries expect any
+of the nine pages, and the gate set covers none of them. A change to 9 pages
+out of 4,448 has almost no surface there, so 19 of 32 is the expected result
+whether this work was good or worthless. Its per-query output was not read, so
+the set is still clean.
+
+A held-out number that does not move usually means the harness was tuned. Here
+it means the held-out set cannot see the change. Those are different, and the
+difference is only legible because the overlap was counted.
+
+## The two that did not survive
+
+Both are content problems rather than phrasing, which the analysis on
+giantswarm/docs#3715 had already suspected and this measurement confirms.
+
+- `pods can't look up hostnames, change name resolution settings` leads with a
+  symptom. The CoreDNS page is configuration, not diagnosis, and no DNS
+  troubleshooting page exists. Wording a question to catch the symptom would
+  put a promise on a page that does not keep it.
+- `the helm install for my app gives up before it finishes, can I give it more
+  time` wants the word "timeout", which the reader does not know yet. The page
+  answers it perfectly once you do. Closing this needs the symptom vocabulary
+  in the page, not another question in its front matter.
+
+No further rewording was attempted on either. Iterating wording until a query
+passes is the thing this measurement exists to prevent.
