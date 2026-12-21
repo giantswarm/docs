@@ -19,6 +19,9 @@ crd:
   topics:
     - managementcluster
 layout: crd
+user_questions:
+  - What does a RoleBindingTemplate define?
+  - How does a RoleBindingTemplate scope the bindings it creates?
 owner:
   - https://github.com/orgs/giantswarm/teams/team-shield
 aliases:

@@ -20,6 +20,9 @@ crd:
   topics:
     - managementcluster
 layout: crd
+user_questions:
+  - What does an Organization map to in the cluster?
+  - How does an Organization list its admins and capabilities?
 owner:
   - https://github.com/orgs/giantswarm/teams/team-shield
 aliases:
