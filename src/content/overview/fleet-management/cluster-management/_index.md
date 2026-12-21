@@ -8,7 +8,10 @@ menu:
     identifier: overview-fleetmanagement-clustermanagement
 aliases:
   - /platform-overview/cluster-management/
-last_review_date: 2025-07-01
+last_review_date: 2026-12-21
 owner:
   - https://github.com/orgs/giantswarm/teams/sig-product
+user_questions:
+  - How are clusters created and managed on the platform?
+  - What are the main concepts behind cluster management?
 ---

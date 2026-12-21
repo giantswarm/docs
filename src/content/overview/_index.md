@@ -7,7 +7,10 @@ menu:
 weight: 10
 aliases:
   - /platform-overview/why-do-you-need-a-developer-platform
-last_review_date: 2025-09-19
+last_review_date: 2026-12-21
 owner:
   - https://github.com/orgs/giantswarm/teams/sig-docs
+user_questions:
+  - What is the Giant Swarm platform?
+  - What does Giant Swarm provide on top of Kubernetes?
 ---

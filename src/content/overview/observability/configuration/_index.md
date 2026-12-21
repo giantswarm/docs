@@ -6,7 +6,10 @@ menu:
   principal:
     parent: overview-observability
     identifier: overview-observability-configuration
-last_review_date: 2025-10-20
+last_review_date: 2026-12-21
 owner:
   - https://github.com/orgs/giantswarm/teams/team-atlas
+user_questions:
+  - How do I configure the observability platform for my organization?
+  - What can I customize in the observability stack?
 ---

@@ -12,6 +12,9 @@ owner:
   - https://github.com/orgs/giantswarm/teams/sig-product
 aliases:
   - /vintage/platform-overview/connectivity
+user_questions:
+  - How does networking work on a Giant Swarm cluster?
+  - What are the options for connecting and exposing workloads?
 ---
 
 In today's digital landscape, efficient and secure connectivity is crucial for any enterprise. At Giant Swarm, we understand this necessity and offer a comprehensive solution designed to meet your networking needs. Whether managing public and private clusters, enforcing network policies, or routing traffic, our platform provides the tools and capabilities to ensure robust and secure connectivity.
