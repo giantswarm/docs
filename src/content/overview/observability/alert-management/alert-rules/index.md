@@ -15,7 +15,7 @@ user_questions:
   - What is the difference between alerting and recording rules?
   - How do I use PromQL and LogQL for alerting?
   - How do I deploy alert rules?
-  - How do I precompute an expensive PromQL query?
+  - How do I store the result of a costly query so it doesn't run every time?
 aliases:
   - /tutorials/observability/alerting/create-rules/
 ---

@@ -17,7 +17,7 @@ user_questions:
   - Which OpenTelemetry SDK environment variables should I set?
   - How is OTLP data routed to a tenant?
   - What is the X-Scope-OrgID header used for in OTLP ingestion?
-  - How do I send traces from my application to the observability platform?
+  - Where does my application send its traces?
   - Where do I point my OpenTelemetry instrumentation?
 ---
 

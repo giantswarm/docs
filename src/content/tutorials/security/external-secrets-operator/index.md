@@ -13,7 +13,7 @@ user_questions:
 - How do I install External Secrets Operator on my cluster?
 - What resources does external secrets operator consume on my cluster?
 - How do I sync secrets from an external secret manager into my cluster?
-- How do I pull credentials from HashiCorp Vault into my pods?
+- Can my pods read secrets stored in HashiCorp Vault?
 aliases:
   - /advanced/security/external-secrets-operator
   - /guides/external-secrets-operator/

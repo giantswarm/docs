@@ -15,7 +15,7 @@ owner:
   - https://github.com/orgs/giantswarm/teams/team-honeybadger
 user_questions:
   - How can I configure custom timeouts for installations and upgrades?
-  - My app installation gives up before it finishes, how do I give it more time?
+  - Why does my app install fail after a few minutes?
   - What happens when an app takes too long to install or upgrade?
 last_review_date: 2026-07-02
 ---
