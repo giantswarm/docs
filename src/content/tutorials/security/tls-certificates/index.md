@@ -10,6 +10,9 @@ menu:
     identifier: tutorials-security-ingresstls
 user_questions:
   - How do I obtain TLS certificates?
+  - How do I serve my ingress traffic over HTTPS?
+  - Can cert-manager issue certificates for a domain I own?
+  - How do I get a wildcard certificate?
 last_review_date: 2026-07-02
 owner:
   - https://github.com/orgs/giantswarm/teams/team-shield

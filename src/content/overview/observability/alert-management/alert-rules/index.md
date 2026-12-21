@@ -7,7 +7,7 @@ menu:
   principal:
     parent: overview-observability-alert-management
     identifier: overview-observability-alert-management-alert-rules
-last_review_date: 2025-07-17
+last_review_date: 2026-12-21
 owner:
   - https://github.com/orgs/giantswarm/teams/team-atlas
 user_questions:
@@ -15,6 +15,7 @@ user_questions:
   - What is the difference between alerting and recording rules?
   - How do I use PromQL and LogQL for alerting?
   - How do I deploy alert rules?
+  - How do I store the result of a costly query so it doesn't run every time?
 aliases:
   - /tutorials/observability/alerting/create-rules/
 ---
