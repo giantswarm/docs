@@ -1,5 +1,5 @@
 ---
-title: Chart CRD schema reference (group application.giantswarm.io)
+title: Chart custom resource (CR) schema reference (group application.giantswarm.io)
 diataxis_content_type: reference
 linkTitle: Chart
 description: |
