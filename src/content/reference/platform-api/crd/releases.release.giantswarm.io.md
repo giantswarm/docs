@@ -1,5 +1,5 @@
 ---
-title: Release CRD schema reference (group release.giantswarm.io)
+title: Release custom resource (CR) schema reference (group release.giantswarm.io)
 diataxis_content_type: reference
 linkTitle: Release
 description: |
