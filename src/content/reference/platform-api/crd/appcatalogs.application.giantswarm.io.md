@@ -3,7 +3,6 @@ title: AppCatalog custom resource (CR) schema reference (group application.giant
 diataxis_content_type: reference
 linkTitle: AppCatalog
 description: |
-  Schema reference for the AppCatalog custom resource (CR), full name appcatalogs.application.giantswarm.io.
   Deprecated, use Catalog CRD instead. AppCatalog represents a catalog of managed apps. It stores general information for potential apps to install. It is reconciled by app-operator.
 weight: 100
 crd:

@@ -3,7 +3,6 @@ title: Chart custom resource (CR) schema reference (group application.giantswarm
 diataxis_content_type: reference
 linkTitle: Chart
 description: |
-  Schema reference for the Chart custom resource (CR), full name charts.application.giantswarm.io.
   Chart represents a Helm chart to be deployed as a Helm release. It is reconciled by chart-operator.
 weight: 100
 crd:

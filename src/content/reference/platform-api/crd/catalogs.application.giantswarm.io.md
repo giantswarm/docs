@@ -3,7 +3,6 @@ title: Catalog custom resource (CR) schema reference (group application.giantswa
 diataxis_content_type: reference
 linkTitle: Catalog
 description: |
-  Schema reference for the Catalog custom resource (CR), full name catalogs.application.giantswarm.io.
   Catalog represents a catalog of managed apps. It stores general information for potential apps to install. It is reconciled by app-operator.
 weight: 100
 crd:

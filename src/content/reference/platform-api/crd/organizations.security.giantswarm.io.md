@@ -3,7 +3,6 @@ title: Organization custom resource (CR) schema reference (group security.giants
 diataxis_content_type: reference
 linkTitle: Organization
 description: |
-  Schema reference for the Organization custom resource (CR), full name organizations.security.giantswarm.io.
   Organization represents schema for managed Kubernetes namespace.
   Reconciled by organization-operator.
 weight: 100

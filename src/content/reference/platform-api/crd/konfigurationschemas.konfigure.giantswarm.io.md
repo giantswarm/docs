@@ -3,7 +3,6 @@ title: KonfigurationSchema custom resource (CR) schema reference (group konfigur
 diataxis_content_type: reference
 linkTitle: KonfigurationSchema
 description: |
-  Schema reference for the KonfigurationSchema custom resource (CR), full name konfigurationschemas.konfigure.giantswarm.io.
   KonfigurationSchema is the Schema for the konfigurationschemas API.
 weight: 100
 crd:

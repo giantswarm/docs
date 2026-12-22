@@ -3,7 +3,6 @@ title: MCPServer custom resource (CR) schema reference (group muster.giantswarm.
 diataxis_content_type: reference
 linkTitle: MCPServer
 description: |
-  Schema reference for the MCPServer custom resource (CR), full name mcpservers.muster.giantswarm.io.
   MCPServer is the Schema for the mcpservers API
 weight: 100
 crd:

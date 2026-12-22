@@ -3,7 +3,6 @@ title: RoleBindingTemplate custom resource (CR) schema reference (group auth.gia
 diataxis_content_type: reference
 linkTitle: RoleBindingTemplate
 description: |
-  Schema reference for the RoleBindingTemplate custom resource (CR), full name rolebindingtemplates.auth.giantswarm.io.
   RoleBindingTemplate is the Schema for the rolebindingtemplates API
 weight: 100
 crd:

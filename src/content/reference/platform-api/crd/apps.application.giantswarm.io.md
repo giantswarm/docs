@@ -3,7 +3,6 @@ title: App custom resource (CR) schema reference (group application.giantswarm.i
 diataxis_content_type: reference
 linkTitle: App
 description: |
-  Schema reference for the App custom resource (CR), full name apps.application.giantswarm.io.
   App represents a managed app which a user intended to install. It is reconciled by app-operator.
 weight: 100
 crd:

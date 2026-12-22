@@ -3,7 +3,6 @@ title: Silence custom resource (CR) schema reference (group observability.giants
 diataxis_content_type: reference
 linkTitle: Silence
 description: |
-  Schema reference for the Silence custom resource (CR), full name silences.observability.giantswarm.io.
   Silence is the Schema for the silences API.
 weight: 100
 crd:

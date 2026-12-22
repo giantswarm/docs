@@ -3,7 +3,6 @@ title: PolicyExceptionDraft custom resource (CR) schema reference (group policy.
 diataxis_content_type: reference
 linkTitle: PolicyExceptionDraft
 description: |
-  Schema reference for the PolicyExceptionDraft custom resource (CR), full name policyexceptiondrafts.policy.giantswarm.io.
   PolicyExceptionDraft is the Schema for the policyexceptiondrafts API
 weight: 100
 crd:

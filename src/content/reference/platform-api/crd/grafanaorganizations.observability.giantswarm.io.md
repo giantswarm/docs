@@ -3,7 +3,6 @@ title: GrafanaOrganization custom resource (CR) schema reference (group observab
 diataxis_content_type: reference
 linkTitle: GrafanaOrganization
 description: |
-  Schema reference for the GrafanaOrganization custom resource (CR), full name grafanaorganizations.observability.giantswarm.io.
   GrafanaOrganization is the Schema describing a Grafana organization. Its lifecycle is managed by the observability-operator.
 weight: 100
 crd:
