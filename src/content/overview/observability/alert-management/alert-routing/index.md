@@ -7,7 +7,7 @@ menu:
   principal:
     parent: overview-observability-alert-management
     identifier: overview-observability-alert-management-alert-routing
-last_review_date: 2026-06-22
+last_review_date: 2026-12-23
 owner:
   - https://github.com/orgs/giantswarm/teams/team-atlas
 user_questions:
