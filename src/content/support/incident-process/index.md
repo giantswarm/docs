@@ -77,7 +77,7 @@ Once the `P1` criticality is confirmed, [incident.io](https://incident.io/) trig
 - `Role assignment`, automatically assigning the Operations Engineer role to the person reporting the incident.
 - `Ping people on call`, notifying colleagues who are on call once the incident is created automatically by urgent email.
 
-For `P1` incidents, the first step is to build the team. Often, the engineer creating the channel isn't part of the incident coordinators group, so escalation is needed to involve someone from that group. In the incident channel, the engineer runs the [incident.io](https://incident.io/) command `/inc escalate` and selects `incident_coordinators`. At least a two-person team is needed to manage a critical incident (communications and operations).
+For `P1` incidents, the first step is to build the team. Often, the engineer creating the channel isn't part of the incident coordinators group, so escalation is needed to involve someone from that group. In the incident channel, the engineer runs the [incident.io](https://incident.io/) command `/inc escalate` and selects `incident_coordinators` in the `Who do you need?` field. At least a two-person team is needed to manage a critical incident (communications and operations).
 
 ### Investigate
 
