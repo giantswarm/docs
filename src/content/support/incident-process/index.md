@@ -12,7 +12,7 @@ user_questions:
   - What process does Giant Swarm follow in case of critical incidents?
 owner:
   - https://github.com/orgs/giantswarm/teams/teddyfriends
-last_review_date: 2026-12-18
+last_review_date: 2026-12-23
 ---
 
 After years of handling critical enterprise workloads in production, Giant Swarm has strengthened the incident process based on valuable learnings. This document focuses on critical incidents, called `Priority 1` (P1) incidents, although some steps may also apply to regular incidents.
@@ -31,7 +31,7 @@ At Giant Swarm, two roles are defined: `Incident Coordinators` and `Operations E
 
 The `Incident Coordinator` maintains the high-level overview of the incident. Structuring the incident response, the coordinator assigns responsibilities according to need and priority. By default, the coordinator holds all positions/responsibilities not delegated. If necessary, the coordinator can remove roadblocks that prevent operations engineers from working effectively.
 
-The coordinator is the public face of the incident response, responsible for issuing periodic updates to all involved teams—both customer teams and within Giant Swarm—acting as the bridge between customer and team. The coordinator will need to be present in the situation rooms of customers. For this reason, an [Opsgenie team](https://support.atlassian.com/opsgenie/docs/what-are-teams-in-opsgenie/) groups all members who can act as incident coordinators.
+The coordinator is the public face of the incident response, responsible for issuing periodic updates to all involved teams—both customer teams and within Giant Swarm—acting as the bridge between customer and team. The coordinator will need to be present in the situation rooms of customers. For this reason, a dedicated group in [incident.io](https://incident.io/) contains all members who can act as incident coordinators.
 
 When there is a dedicated coordinator assigned to an incident, this person isn’t debugging systems but focuses on coordinating the team and managing customer communication.
 
@@ -77,9 +77,7 @@ Once the `P1` criticality is confirmed, [incident.io](https://incident.io/) trig
 - `Role assignment`, automatically assigning the Operations Engineer role to the person reporting the incident.
 - `Ping people on call`, notifying colleagues who are on call once the incident is created automatically by urgent email.
 
-For `P1` incidents, the first step is to build the team. Often, the engineer creating the channel isn't part of the [Incident Coordinators Group](https://giantswarm.app.opsgenie.com/teams/dashboard/f02504a3-83d4-4ea8-b55c-8c67756f9b2e/main), so escalation is needed to involve someone from that team. When creating an incident channel, [incident.io](https://incident.io/) provides a button to escalate and select the coordinator schedule from `Opsgenie`. At least a two-person team is needed to manage a critical incident (communications and operations).
-
-![Incident.io Escalate Screenshot](escalate_screenshot.png)
+For `P1` incidents, the first step is to build the team. Often, the engineer creating the channel isn't part of the incident coordinators group, so escalation is needed to involve someone from that group. In the incident channel, the engineer runs the [incident.io](https://incident.io/) command `/inc escalate` and selects `incident_coordinators` in the `Who do you need?` field. At least a two-person team is needed to manage a critical incident (communications and operations).
 
 ### Investigate
 
