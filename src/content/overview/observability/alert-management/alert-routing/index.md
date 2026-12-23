@@ -181,15 +181,6 @@ pagerduty_configs:
     severity: "{{ .CommonLabels.severity }}"
 ```
 
-### Opsgenie
-
-```yaml
-opsgenie_configs:
-  - api_key: "YOUR_API_KEY"
-    message: "{{ .GroupLabels.alertname }}"
-    description: "{{ range .Alerts }}{{ .Annotations.summary }}{{ end }}"
-```
-
 For complete configuration options, see the [Alertmanager configuration documentation](https://prometheus.io/docs/alerting/latest/configuration/).
 
 ## Validation and testing
