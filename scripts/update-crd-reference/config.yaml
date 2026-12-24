@@ -326,7 +326,7 @@ source_repositories:
   - url: https://github.com/giantswarm/exception-recommender
     organization: giantswarm
     short_name: exception-recommender
-    commit_reference: v0.3.0
+    commit_reference: v1.0.0
     crd_paths:
       - helm
     cr_paths:
