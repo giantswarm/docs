@@ -311,7 +311,7 @@ source_repositories:
   - url: https://github.com/giantswarm/kyverno-policy-operator
     organization: giantswarm
     short_name: kyverno-policy-operator
-    commit_reference: v0.2.3
+    commit_reference: v1.0.0
     crd_paths:
       - helm
     cr_paths:
