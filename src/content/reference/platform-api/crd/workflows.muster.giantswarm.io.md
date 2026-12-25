@@ -1,5 +1,5 @@
 ---
-title: Workflow CRD schema reference (group muster.giantswarm.io)
+title: Workflow custom resource (CR) schema reference (group muster.giantswarm.io)
 diataxis_content_type: reference
 linkTitle: Workflow
 description: |

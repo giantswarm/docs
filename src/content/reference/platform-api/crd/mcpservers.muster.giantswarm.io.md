@@ -1,5 +1,5 @@
 ---
-title: MCPServer CRD schema reference (group muster.giantswarm.io)
+title: MCPServer custom resource (CR) schema reference (group muster.giantswarm.io)
 diataxis_content_type: reference
 linkTitle: MCPServer
 description: |
