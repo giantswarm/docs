@@ -13,7 +13,7 @@ crd:
   technical_name: mcpservers.muster.giantswarm.io
   scope: Namespaced
   source_repository: https://github.com/giantswarm/muster
-  source_repository_ref: v5.79.0
+  source_repository_ref: v5.80.1
   versions:
     - v1alpha1
   topics:
@@ -29,7 +29,7 @@ aliases:
   - /use-the-api/management-api/crd/mcpservers.muster.giantswarm.io/
 technical_name: mcpservers.muster.giantswarm.io
 source_repository: https://github.com/giantswarm/muster
-source_repository_ref: v5.79.0
+source_repository_ref: v5.80.1
 ---
 
 # MCPServer
