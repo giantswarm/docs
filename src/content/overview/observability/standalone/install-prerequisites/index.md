@@ -13,7 +13,7 @@ owner:
   - https://github.com/orgs/giantswarm/teams/team-atlas
 user_questions:
   - What do I need to install in my cluster before the standalone Observability Platform?
-  - How do I create the object storage buckets and credentials for the standalone Observability Platform?
+  - How do I create the buckets and credentials for the standalone Observability Platform?
   - How do I set up the Gateway and TLS certificate for the standalone Observability Platform?
   - How do I send alerts from the standalone Observability Platform to my paging system?
   - Which prerequisites can the installer set up for me?

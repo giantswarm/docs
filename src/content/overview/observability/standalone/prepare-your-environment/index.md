@@ -16,7 +16,7 @@ user_questions:
   - What do I need to prepare before I install the standalone Observability Platform?
   - How big a cluster does the standalone Observability Platform need?
   - Which container and Helm chart registries does the standalone Observability Platform pull from?
-  - Which object storage buckets does the standalone Observability Platform need, and how big do they get?
+  - Which buckets does the standalone Observability Platform need, and how big do they get?
   - Which DNS records does the standalone Observability Platform need?
   - Does the standalone Observability Platform support wildcard DNS records and certificates?
   - Which inbound and outbound network access does the standalone Observability Platform need?
