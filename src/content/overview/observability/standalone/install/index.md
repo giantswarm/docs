@@ -8,7 +8,7 @@ menu:
   principal:
     identifier: overview-observability-standalone-install
     parent: overview-observability-standalone
-last_review_date: 2026-11-30
+last_review_date: 2026-12-31
 owner:
   - https://github.com/orgs/giantswarm/teams/team-atlas
 user_questions:
@@ -17,6 +17,7 @@ user_questions:
   - How do I check that the standalone Observability Platform runs?
   - How do I send data to the standalone Observability Platform?
   - How do I uninstall the standalone Observability Platform?
+  - Which release of the standalone Observability Platform does this guide install?
 ---
 
 The installer deploys the standalone Observability Platform into your cluster with one script. This guide shows you how to configure it, run it, check the result, and uninstall the platform.
@@ -30,7 +31,9 @@ You also need the installer archive and the credentials for Giant Swarm's privat
 
 ## Get the installer
 
-The installer is the archive `observability-platform-installer-<version>.tar.gz`. Its version is the version of the platform it installs. It holds the install script, its configuration, and the values of every release.
+The installer is the archive `observability-platform-installer-<version>.tar.gz`. Its version is the release of the platform chart it installs. It holds the install script, its configuration, and the values of every release.
+
+This guide describes release 0.3.0. Its archive is `observability-platform-installer-0.3.0.tar.gz`.
 
 Extract it and change into its folder. Run every command of this guide from there:
 
@@ -217,7 +220,7 @@ To keep some settings apart, for example per environment, write them in more val
 
 Edit your copy of `config.env`. Set:
 
-- `PLATFORM_CHART_VERSION` to the platform version to install.
+- `PLATFORM_CHART_VERSION` to the release of the platform chart to install. The installer's `config.env` already holds the installer's own version. An empty value installs the latest release.
 - `PLATFORM_VALUES` to your values file, then any other values files, separated by spaces. Later files win.
 - `KUBE_CONTEXT` to your cluster's kubeconfig context. Leave it empty for the current context.
 
@@ -231,19 +234,24 @@ The other settings are toggles, set to `true` or `false`. Turn on the prerequisi
 | Toggle | Default | Installs |
 | --- | --- | --- |
 | `INSTALL_ENVOY_GATEWAY` | `false` | Envoy Gateway and the Gateway API custom resource definitions |
-| `CREATE_GATEWAY` | `false` | The Gateway `giantswarm-default`, behind a Service of type `LoadBalancer` with `GATEWAY_OVERLAY=base` |
+| `CREATE_GATEWAY` | `false` | The Gateway `giantswarm-default`. Set `GATEWAY_OVERLAY=base` to expose it through a Service of type `LoadBalancer`: the default, `kind`, is for local kind clusters. Its `https` listener reads its certificate from the Secret `local-https-tls`. |
 | `CREATE_TLS_SECRET` | `false` | A self-signed certificate for the Gateway, for tests only. Needs `DEPLOY_JWT_ISSUER`. |
 | `DEPLOY_JWT_ISSUER` | `false` | A local token issuer, for tests only |
 | `INSTALL_CERT_MANAGER` | `false` | cert-manager |
 | `INSTALL_PLUGIN_BARMAN_CLOUD` | `false` | The barman-cloud plugin, for Grafana backups |
-| `INSTALL_CNPG` | `true` | The CNPG operator, for Grafana on PostgreSQL |
+| `INSTALL_CNPG` | `true` | The CloudNativePG (CNPG) operator, for Grafana on PostgreSQL |
 | `CREATE_GRAFANA_SECRET_KEY` | `true` | The Secret `grafana-secret-key`, when it's missing |
 
 The comments in `config.env` describe each setting and the release versions.
 
 ## Run the installer
 
-Log in to Giant Swarm's private registry, which holds the platform chart:
+The install script pulls charts from two OCI registries:
+
+- The platform chart comes from Giant Swarm's private registry, `oci://gsociprivate.azurecr.io/charts/giantswarm/observability-platform`.
+- The other Giant Swarm charts come from Giant Swarm's public registry, `oci://gsoci.azurecr.io/charts/giantswarm`.
+
+Log in to the private registry with the credentials from your account engineer:
 
 ```sh
 helm registry login gsociprivate.azurecr.io
@@ -266,12 +274,18 @@ $env:LOCAL_CONFIG = "$HOME\observability-platform\config.env"
 powershell -ExecutionPolicy Bypass -File setup\scripts\install.ps1
 ```
 
-On Windows, keep the values files in a path without spaces, since `PLATFORM_VALUES` splits on spaces.
+On Windows, keep the values files in a path without spaces, since `PLATFORM_VALUES` splits on spaces. To give a setting an empty value, set it in your copy of `config.env`: `$env:NAME = ''` removes the variable `NAME`.
 
 {{< /tab >}}
 {{< /tabs >}}
 
-Before it changes anything, the script checks that it can pull the platform chart and that the toggles fit together. It then installs, in this order:
+Before it changes anything, the script checks three things:
+
+- It can read the platform chart from the registry.
+- The toggles fit together.
+- Grafana's database will have the CNPG operator and the Secret `grafana-secret-key`.
+
+It then installs, in this order:
 
 1. Envoy Gateway, cert-manager, the Gateway, and its certificate, as toggled.
 2. The observability-operator.
@@ -279,7 +293,13 @@ Before it changes anything, the script checks that it can pull the platform char
 4. The Secret `grafana-secret-key`, as toggled.
 5. The Observability Platform, with your values files.
 
-The script turns off each feature whose prerequisites the cluster lacks, and prints a note for each one. You can run it again safely.
+The script turns off each feature whose prerequisites the cluster lacks, and prints a note for each one:
+
+- Without Envoy Gateway, it turns off the Grafana route, the agent write routes, and the Observability Platform API.
+- Without `DEPLOY_JWT_ISSUER`, it turns off the Observability Platform API while your values trust the local token issuer.
+- Without the barman-cloud plugin, it turns off Grafana backups.
+
+The script is safe to run again.
 
 ## Check the install
 
