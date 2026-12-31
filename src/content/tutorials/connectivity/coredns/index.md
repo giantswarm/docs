@@ -20,6 +20,9 @@ user_questions:
   - How do I configure a different cache TTL per DNS zone?
   - How do I add an extra DNS zone to CoreDNS?
   - How do I migrate to the new CoreDNS values interface?
+  - Where do I configure how a cluster resolves domain names?
+  - How do I point a domain at an internal DNS server?
+  - How do I make my cluster resolve an internal hostname?
 last_review_date: 2026-09-01
 owner:
   - https://github.com/orgs/giantswarm/teams/team-phoenix

@@ -6,7 +6,7 @@ menu:
   principal:
     identifier: overview-observability-alert-management
     parent: overview-observability
-last_review_date: 2025-07-17
+last_review_date: 2026-12-23
 owner:
   - https://github.com/orgs/giantswarm/teams/team-atlas
 user_questions:
@@ -89,7 +89,7 @@ Access alerting configuration and monitoring in the **Alerting** section of your
 The alerting section provides:
 
 - **Alert rules**: All alerting and recording rules currently available, filterable by state (firing, pending). Use the "see graph" link to jump to an explore page with the alert's expression pre-filled
-- **Contact points**: Configured integrations (like Opsgenie or Slack) for sending alerts, including notification templates for formatting
+- **Contact points**: Configured integrations (like PagerDuty or Slack) for sending alerts, including notification templates for formatting
 - **Notification policies**: Alert routing that defines how alerts reach contact points based on matching criteria
 - **Silences**: Current silences and their states, along with affected alerts. Create immediate silences through the UI or manage them via CRDs for GitOps workflows
 - **Active notifications**: Currently firing alerts with notification states

@@ -71,8 +71,8 @@ params:
   # events. Keep it in one place so both read the same app.
   telemetryDeckAppID: "F188E67D-F9C1-43CD-B65C-B793BFA303AB"
   # Docs search sends query analytics to TelemetryDeck only when this is true.
-  # It stays off until the privacy policy documents the collection.
-  searchTelemetry: false
+  # The privacy policy describes what a search event collects.
+  searchTelemetry: true
 
   impl_titles:
     # If you want to specify the cloud/datacenter provider and not something vintage/CAPI-specific, use these

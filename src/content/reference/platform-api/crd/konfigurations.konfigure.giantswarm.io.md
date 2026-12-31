@@ -1,5 +1,5 @@
 ---
-title: Konfiguration CRD schema reference (group konfigure.giantswarm.io)
+title: Konfiguration custom resource (CR) schema reference (group konfigure.giantswarm.io)
 diataxis_content_type: reference
 linkTitle: Konfiguration
 description: |
@@ -19,6 +19,9 @@ crd:
   topics:
     - configuration
 layout: crd
+user_questions:
+  - What does a Konfiguration configure?
+  - How does a Konfiguration name its sources and targets?
 owner:
   - https://github.com/orgs/giantswarm/teams/team-honeybadger
 aliases:

@@ -1,5 +1,5 @@
 ---
-title: AppCatalog CRD schema reference (group application.giantswarm.io)
+title: AppCatalog custom resource (CR) schema reference (group application.giantswarm.io)
 diataxis_content_type: reference
 linkTitle: AppCatalog
 description: |
@@ -24,6 +24,9 @@ crd:
       full_name: catalogs.application.giantswarm.io
       short_name: Catalog
 layout: crd
+user_questions:
+  - What replaced the AppCatalog resource?
+  - Which fields did an AppCatalog carry?
 owner:
   - https://github.com/orgs/giantswarm/teams/team-honeybadger
 aliases:

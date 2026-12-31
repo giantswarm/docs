@@ -1,5 +1,5 @@
 ---
-title: GrafanaOrganization CRD schema reference (group observability.giantswarm.io)
+title: GrafanaOrganization custom resource (CR) schema reference (group observability.giantswarm.io)
 diataxis_content_type: reference
 linkTitle: GrafanaOrganization
 description: |
@@ -13,7 +13,7 @@ crd:
   technical_name: grafanaorganizations.observability.giantswarm.io
   scope: Cluster
   source_repository: https://github.com/giantswarm/observability-operator
-  source_repository_ref: v0.89.1
+  source_repository_ref: v0.94.0
   versions:
     - v1alpha1
     - v1alpha2
@@ -21,13 +21,16 @@ crd:
     - managementcluster
     - observability
 layout: crd
+user_questions:
+  - What does a GrafanaOrganization configure?
+  - How are tenants and RBAC expressed on a GrafanaOrganization?
 owner:
   - https://github.com/orgs/giantswarm/teams/team-atlas
 aliases:
   - /use-the-api/management-api/crd/grafanaorganizations.observability.giantswarm.io/
 technical_name: grafanaorganizations.observability.giantswarm.io
 source_repository: https://github.com/giantswarm/observability-operator
-source_repository_ref: v0.89.1
+source_repository_ref: v0.94.0
 ---
 
 # GrafanaOrganization

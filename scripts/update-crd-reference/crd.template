@@ -1,5 +1,5 @@
 ---
-title: {{ .Title }} CRD schema reference (group {{ .Group }})
+title: {{ .Title }} custom resource (CR) schema reference (group {{ .Group }})
 diataxis_content_type: reference
 linkTitle: {{ .Title }}
 description: |
@@ -46,6 +46,12 @@ crd:
 {{- end }}
 {{- end }}
 layout: crd
+{{- with .Metadata.UserQuestions }}
+user_questions:
+{{- range . }}
+  - {{ . | raw -}}
+{{- end }}
+{{- end }}
 owner:
 {{- range .Metadata.Owners }}
   - {{ . -}}

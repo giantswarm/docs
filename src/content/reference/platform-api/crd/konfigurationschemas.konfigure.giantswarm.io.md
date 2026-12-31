@@ -1,5 +1,5 @@
 ---
-title: KonfigurationSchema CRD schema reference (group konfigure.giantswarm.io)
+title: KonfigurationSchema custom resource (CR) schema reference (group konfigure.giantswarm.io)
 diataxis_content_type: reference
 linkTitle: KonfigurationSchema
 description: |
@@ -19,6 +19,9 @@ crd:
   topics:
     - configuration
 layout: crd
+user_questions:
+  - What does a KonfigurationSchema hold?
+  - Which fields does a KonfigurationSchema define?
 owner:
   - https://github.com/orgs/giantswarm/teams/team-honeybadger
 aliases:

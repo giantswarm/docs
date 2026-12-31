@@ -1,5 +1,5 @@
 ---
-title: App CRD schema reference (group application.giantswarm.io)
+title: App custom resource (CR) schema reference (group application.giantswarm.io)
 diataxis_content_type: reference
 linkTitle: App
 description: |
@@ -21,6 +21,9 @@ crd:
   deprecation:
     info: Use Flux HelmRelease and OCIRepository for new deployments. The existing App reconciliation continues to work. For the timeline and migration path, see &lt;a href=&#34;/overview/fleet-management/app-management/app-platform-deprecation/&#34;&gt;App Platform deprecation&lt;/a&gt;.
 layout: crd
+user_questions:
+  - Which fields can I set on an App resource?
+  - Where are an App's install, upgrade and rollback options listed?
 owner:
   - https://github.com/orgs/giantswarm/teams/team-honeybadger
 aliases:

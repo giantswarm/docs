@@ -9,6 +9,9 @@ menu:
 last_review_date: 2026-10-06
 owner:
   - https://github.com/orgs/giantswarm/teams/team-shield
+user_questions:
+  - How is the platform secured?
+  - Which security features does Giant Swarm provide?
 ---
 
 Security is paramount for any organization, especially those running workloads in the fast-paced cloud-native space. Giant Swarm clusters follow a secure-by-default ideology, meaning every cluster starts with a production-ready security posture.

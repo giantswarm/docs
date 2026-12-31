@@ -1,5 +1,5 @@
 ---
-title: Release CRD schema reference (group release.giantswarm.io)
+title: Release custom resource (CR) schema reference (group release.giantswarm.io)
 diataxis_content_type: reference
 linkTitle: Release
 description: |
@@ -20,6 +20,9 @@ crd:
     - managementcluster
     - workloadcluster
 layout: crd
+user_questions:
+  - Which components and apps does a Release list?
+  - Where is a Release's end of life date recorded?
 owner:
   - https://github.com/orgs/giantswarm/teams/team-honeybadger
 aliases:

@@ -18,6 +18,7 @@ jobs:
           bin/vale --config=./.vale.ini \
             --glob '!{src/content/changes/**}' \
             --no-exit \
+            --minAlertLevel=warning \
             --output ./.vale/styles/rdjsonl.tmpl \
             src/content > out.jsonl
 

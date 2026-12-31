@@ -29,6 +29,7 @@ For the concepts behind everything here, see the [Agent Platform overview]({{< r
 - [Manage MCP servers]({{< relref "/tutorials/agent-platform/managing-mcp-servers" >}}): add and configure downstream servers with `MCPServer` resources.
 - [Define toolset presets]({{< relref "/tutorials/agent-platform/toolset-presets" >}}): ship named tool selections as Muster configuration, so agent authors pick *Read-only tools* or *Test clusters* instead of composing from scratch.
 - [Connect custom MCP servers]({{< relref "/tutorials/agent-platform/connecting-custom-mcp-servers" >}}): bring third-party servers behind the gateway, including ones that don't publish standard discovery metadata.
+- [Connect your own app]({{< relref "/tutorials/agent-platform/connect-your-own-app" >}}): let your application's backend talk to an agent over A2A and pass your user's session to your MCP server.
 - [Give agents multi-cluster access]({{< relref "/tutorials/agent-platform/multi-cluster-access" >}}): expose a whole fleet through one central Muster.
 - [Map RBAC and SSO]({{< relref "/tutorials/agent-platform/access-control" >}}): connect identity-provider groups to cluster permissions.
 - [Troubleshoot agent access]({{< relref "/tutorials/agent-platform/troubleshooting" >}}): work through authentication loops, missing tools, and disconnected clusters.

@@ -11,7 +11,7 @@ menu:
     identifier: overview-developer-portal-ai-chat
 owner:
   - https://github.com/orgs/giantswarm/teams/team-bumblebee
-last_review_date: 2026-10-06
+last_review_date: 2026-12-10
 user_questions:
   - What is the developer portal AI chat?
   - Can I ask questions about my clusters in the portal?
@@ -72,7 +72,7 @@ The [AI agent security page]({{< relref "/overview/agent-platform/security" >}})
 
 ## Current limitations
 
-- **Cluster access is read-only.** The Kubernetes access behind the chat runs in a non-destructive mode: the assistant can inspect resources, logs, and events, but it can't create, change, or delete them. It answers questions and helps you investigate; cluster changes still go through your GitOps workflow.
+- **Cluster access is read-only by default.** The Kubernetes access behind the chat runs in a non-destructive mode: the assistant can inspect resources, logs, and events, but it can't create, change, or delete them. Where an installation turns changes on, the assistant asks you to approve each one before it runs, with your own Kubernetes permissions; running commands in a container and port forwarding stay blocked. Lasting changes still belong in your GitOps workflow.
 - **Answers reflect live state at the moment you ask.** The assistant reasons over the data returned by each tool call. Cluster conditions can change between questions, so treat a health answer as a point-in-time snapshot.
 - **Quality depends on how the question is scoped.** Specific, well-scoped questions get the best answers; very broad questions take longer, cost more, and can return less precise results.
 

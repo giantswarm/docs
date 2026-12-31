@@ -33,7 +33,8 @@ For each source repo the config lists:
   CRDs or newly added examples).
 - `crd_paths` — directories walked **recursively** for CRD YAML files.
 - `cr_paths` — directories searched for **example CRs** (one example per file).
-- `metadata.<full-name>` — per-CRD `owner`, `topics`, `deprecation`, `hidden`.
+- `metadata.<full-name>` — per-CRD `owner`, `topics`, `user_questions`,
+  `deprecation`, `hidden`.
 
 A page is published for a CRD **only if it has a `metadata` entry** for its full
 name (e.g. `silences.observability.giantswarm.io`) and that entry is not
@@ -101,7 +102,20 @@ Add (or extend) a `source_repositories` entry:
           - https://github.com/orgs/giantswarm/teams/<team>
         topics:
           - <topic>
+        user_questions:
+          - <a question a reader would type, ending in a question mark>
 ```
+
+`user_questions` is what docs search matches a page against, at boost 3, and
+CI rejects a CRD page without it. Write them for the reader who wants the
+field list, because that is what this page is. "Which fields can I set on an
+App resource?" belongs here. "How do I deploy an app?" does not: the tutorial
+answers that better and already outranks this page for it, which is correct.
+
+Each question has to end in a question mark and stay under 100 characters, or
+the front matter validator fails the generated page. Do not derive them from
+the CRD's own description: that fills a search field with the page's own
+vocabulary, which is the one thing the field exists to supplement.
 
 Order matters: if two repos provide the same CRD full name, the **first** entry
 wins and later ones are warned and skipped. To keep a CRD out of the published

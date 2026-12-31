@@ -1,0 +1,6 @@
+# A docs-proxy checkout, the generated gateway configuration, the query
+# sets with their endpoint rewritten, and the reports of a run.
+proxy/
+build/
+work/
+results/

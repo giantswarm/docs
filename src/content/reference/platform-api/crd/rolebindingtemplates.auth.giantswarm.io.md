@@ -1,5 +1,5 @@
 ---
-title: RoleBindingTemplate CRD schema reference (group auth.giantswarm.io)
+title: RoleBindingTemplate custom resource (CR) schema reference (group auth.giantswarm.io)
 diataxis_content_type: reference
 linkTitle: RoleBindingTemplate
 description: |
@@ -13,19 +13,22 @@ crd:
   technical_name: rolebindingtemplates.auth.giantswarm.io
   scope: Cluster
   source_repository: https://github.com/giantswarm/rbac-operator
-  source_repository_ref: v1.3.0
+  source_repository_ref: v1.4.0
   versions:
     - v1alpha1
   topics:
     - managementcluster
 layout: crd
+user_questions:
+  - What does a RoleBindingTemplate define?
+  - How does a RoleBindingTemplate scope the bindings it creates?
 owner:
   - https://github.com/orgs/giantswarm/teams/team-shield
 aliases:
   - /use-the-api/management-api/crd/rolebindingtemplates.auth.giantswarm.io/
 technical_name: rolebindingtemplates.auth.giantswarm.io
 source_repository: https://github.com/giantswarm/rbac-operator
-source_repository_ref: v1.3.0
+source_repository_ref: v1.4.0
 ---
 
 # RoleBindingTemplate

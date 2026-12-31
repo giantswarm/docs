@@ -7,7 +7,7 @@ menu:
   principal:
     parent: overview-observability-alert-management
     identifier: overview-observability-alert-management-alert-routing
-last_review_date: 2026-06-22
+last_review_date: 2026-12-23
 owner:
   - https://github.com/orgs/giantswarm/teams/team-atlas
 user_questions:
@@ -179,15 +179,6 @@ pagerduty_configs:
   - routing_key: "YOUR_INTEGRATION_KEY"
     description: "{{ .GroupLabels.alertname }}"
     severity: "{{ .CommonLabels.severity }}"
-```
-
-### Opsgenie
-
-```yaml
-opsgenie_configs:
-  - api_key: "YOUR_API_KEY"
-    message: "{{ .GroupLabels.alertname }}"
-    description: "{{ range .Alerts }}{{ .Annotations.summary }}{{ end }}"
 ```
 
 For complete configuration options, see the [Alertmanager configuration documentation](https://prometheus.io/docs/alerting/latest/configuration/).

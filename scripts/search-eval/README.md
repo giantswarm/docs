@@ -62,3 +62,15 @@ keep them in separate files and pass the one you need with `--queries`.
 
 If a held-out result makes you want to change a setting, change it on the
 tuning set and say so where the result is reported.
+
+## Measuring a change before it ships
+
+`run.py` measures the deployed gateway, so it only tells you what ranking does
+today. To measure a change to the gateway's ranking before deploying it, see
+[`local/`](local/README.md). It runs these same query sets against a local
+replica of the search stack: the OpenSearch image sitesearch runs, the gateway
+with its field list swapped, and the real corpus indexed by the real indexer.
+
+You cannot do this against production. The gateway builds its OpenSearch query
+itself and takes no field list from the caller, because sitesearch runs
+unauthenticated and holds the intranet index.
