@@ -359,4 +359,6 @@ Then uninstall the prerequisites the script installed for you.
 
 ## Next steps
 
+If the install fails, or a check doesn't pass, follow [Troubleshoot the standalone Observability Platform]({{< relref "/overview/observability/standalone/troubleshoot" >}}).
+
 If you need help with the install, contact your Giant Swarm account engineer. For sharing any secret with us, read [Sharing secrets with our team]({{< relref "/overview/security/sharing-secrets" >}}) first.
