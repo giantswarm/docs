@@ -10,7 +10,7 @@ menu:
     parent: overview-observability-standalone
 last_review_date: 2026-12-31
 owner:
-  - https://github.com/orgs/giantswarm/teams/team-atlas
+  - https://github.com/orgs/giantswarm/teams/team-moose
 user_questions:
   - How do I install the standalone Observability Platform?
   - How do I configure the standalone Observability Platform installer?

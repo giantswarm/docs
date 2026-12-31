@@ -9,7 +9,7 @@ menu:
     parent: overview-observability
 last_review_date: 2026-10-20
 owner:
-  - https://github.com/orgs/giantswarm/teams/team-atlas
+  - https://github.com/orgs/giantswarm/teams/team-moose
 user_questions:
   - Can I run the observability platform on my own cluster?
   - What do I need to run observability without a Giant Swarm management cluster?

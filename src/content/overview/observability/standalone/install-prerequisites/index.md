@@ -10,7 +10,7 @@ menu:
     parent: overview-observability-standalone
 last_review_date: 2026-11-30
 owner:
-  - https://github.com/orgs/giantswarm/teams/team-atlas
+  - https://github.com/orgs/giantswarm/teams/team-moose
 user_questions:
   - What do I need to install in my cluster before the standalone Observability Platform?
   - How do I create the buckets and credentials for the standalone Observability Platform?

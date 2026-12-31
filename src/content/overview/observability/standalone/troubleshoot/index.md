@@ -10,7 +10,7 @@ menu:
     parent: overview-observability-standalone
 last_review_date: 2026-12-31
 owner:
-  - https://github.com/orgs/giantswarm/teams/team-atlas
+  - https://github.com/orgs/giantswarm/teams/team-moose
 user_questions:
   - Why does the standalone Observability Platform install script stop with an error?
   - Why did the install script turn off a feature of the standalone Observability Platform?
